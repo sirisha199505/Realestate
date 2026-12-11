@@ -53,6 +53,7 @@ const NAV_LINKS = [
   { to: '/layout-plan', label: 'Layout Plan' },
   { to: '/gallery',     label: 'Gallery' },
   { to: '/location',    label: 'Location' },
+  { to: '/about',       label: 'About' },
 ];
 
 export default function Navbar() {
