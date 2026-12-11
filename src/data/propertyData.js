@@ -65,8 +65,6 @@ export const propertyInfo = {
     officeHours: "Mon - Sat: 9:00 AM - 7:00 PM",
   },
 
-  disclaimer:
-    "This leaflet is only a conceptual presentation and not a legal offering. As such, it is not binding on us in any manner.",
 };
 
 export const galleryImages = [

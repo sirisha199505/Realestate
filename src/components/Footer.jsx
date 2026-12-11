@@ -111,8 +111,12 @@ export default function Footer() {
       <div className="border-t border-orange-500/10 py-4 px-4 sm:px-6">
         <div className="px-4 sm:px-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-gray-500">
           <p>© {new Date().getFullYear()} ABIVYA GROUP. All Rights Reserved.</p>
-          <p className="italic text-center text-gray-600 text-xs sm:max-w-xl">
-            {propertyInfo.disclaimer}
+          <p className="whitespace-nowrap">
+            Powered by{' '}
+            <a href="https://my-portfolio-dusky-chi-48.vercel.app/" target="_blank" rel="noopener noreferrer"
+              className="text-orange-400 hover:text-orange-300 hover:underline">
+              Sirisha
+            </a>
           </p>
         </div>
       </div>
