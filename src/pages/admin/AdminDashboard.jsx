@@ -230,8 +230,6 @@ export default function AdminDashboard() {
 
   useEffect(() => { fetchData(); }, [fetchData]);
 
-  if (!adminUser) return null;
-
   const stats = {
     total:     leads.length,
     new:       leads.filter(l => l.status === 'new').length,
@@ -294,6 +292,8 @@ export default function AdminDashboard() {
   };
 
   const pageTitle = { dashboard: 'Dashboard', leads: 'Enquiries', clients: 'Clients', layout: 'Layout Plan' };
+
+  if (!adminUser) return null;
 
   // ── Render ──────────────────────────────────────────────────────────────────
   return (

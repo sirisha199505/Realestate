@@ -1,3 +1,4 @@
+import CallButton from '../components/CallButton';
 import { propertyInfo } from '../data/propertyData';
 import { MapPin, Clock, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -172,12 +173,8 @@ export default function Location() {
             </div>
 
             <div className="mt-8">
-              <Link
-                to="/contact"
-                className="btn-gold w-full flex items-center justify-center gap-2 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase shadow-lg shadow-orange-500/25"
-              >
-                Book a Free Site Visit <ArrowRight size={15} />
-              </Link>
+              <CallButton
+                className="btn-gold w-full flex items-center justify-center gap-2 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase shadow-lg shadow-orange-500/25" />
             </div>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import CallButton from '../components/CallButton';
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -91,12 +92,8 @@ export default function ClientLogin() {
           </h1>
           <p className="text-gray-400 text-sm leading-relaxed">
             {mode === 'login'
-              ? returnTo === '/contact'
-                ? 'Sign in to submit your plot enquiry'
-                : 'Sign in to view your submitted enquiries'
-              : returnTo === '/contact'
-                ? 'Create a free account to submit your plot enquiry'
-                : 'Register to track all your NIMZ CITY enquiries'}
+              ? 'Sign in to view your submitted enquiries'
+              : 'Register to track all your NIMZ CITY enquiries'}
           </p>
         </div>
 
@@ -205,9 +202,7 @@ export default function ClientLogin() {
             <span>Secure Login</span>
           </div>
           <div className="w-px h-3 bg-gray-700" />
-          <Link to="/contact" className="text-orange-400/80 hover:text-orange-400 transition-colors font-medium">
-            Submit an Enquiry →
-          </Link>
+          <CallButton className="text-orange-400/80 hover:text-orange-400 transition-colors font-medium" />
         </div>
 
       </div>

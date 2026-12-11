@@ -1,3 +1,4 @@
+import CallButton from '../components/CallButton';
 import { Link } from 'react-router-dom';
 import { propertyInfo } from '../data/propertyData';
 import { MapPin, ArrowRight, Shield, Download, Clock, FileCheck, Home, Layers } from 'lucide-react';
@@ -133,7 +134,7 @@ export default function Project() {
             {/* Key Stats */}
             <div className="grid grid-cols-2 gap-3">
               {[
-                { icon: <Home size={18} className="text-orange-400" />,      stat: '93',   label: 'Total Plots'        },
+                { icon: <Home size={18} className="text-orange-400" />,      stat: '95',   label: 'Total Plots'        },
                 { icon: <Layers size={18} className="text-orange-400" />,    stat: '5',    label: 'Plot Blocks'        },
                 { icon: <FileCheck size={18} className="text-orange-400" />, stat: 'DTCP', label: 'Approved Layout'    },
                 { icon: <Shield size={18} className="text-orange-400" />,    stat: 'RERA', label: 'Registered Project' },
@@ -183,12 +184,8 @@ export default function Project() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link
-                to="/contact"
-                className="btn-gold inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase shadow-lg shadow-orange-500/25 flex-1"
-              >
-                Enquire Now <ArrowRight size={15} />
-              </Link>
+              <CallButton
+                className="btn-gold inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase shadow-lg shadow-orange-500/25 flex-1" />
               <Link
                 to="/layout-plan"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase border border-orange-500/40 text-orange-400 hover:bg-orange-500/10 transition-colors flex-1"
@@ -230,16 +227,12 @@ export default function Project() {
               </p>
               <p className={`text-sm mb-1.5 font-medium ${plot.highlight ? 'text-orange-100' : 'text-gray-400'}`}>{plot.dim}</p>
               <p className={`text-xs font-bold mb-5 tracking-wider uppercase ${plot.highlight ? 'text-white/80' : 'text-gray-500'}`}>{plot.type}</p>
-              <Link
-                to="/contact"
+              <CallButton
                 className={`block text-xs font-bold py-2.5 rounded-xl transition-all ${
                   plot.highlight
                     ? 'bg-white text-orange-600 hover:bg-orange-50 shadow-md'
                     : 'bg-orange-500/20 text-orange-400 hover:bg-orange-500/30 hover:text-orange-300'
-                }`}
-              >
-                Enquire Now
-              </Link>
+                }`} />
             </div>
           ))}
         </div>
@@ -310,12 +303,8 @@ export default function Project() {
         <p className="text-orange-100 mb-2 text-sm">Spot Registration Available · Bank Loan Available · DTCP Approved</p>
         <p className="text-green-200 mb-10 text-xs font-semibold">RERA Regd. No. P01100010688</p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 bg-white text-orange-600 font-black px-10 py-3.5 rounded-xl text-sm tracking-wider uppercase hover:bg-orange-50 transition-colors shadow-lg w-full sm:w-auto justify-center"
-          >
-            Book a Free Site Visit <ArrowRight size={16} />
-          </Link>
+          <CallButton
+            className="inline-flex items-center gap-2 bg-white text-orange-600 font-black px-10 py-3.5 rounded-xl text-sm tracking-wider uppercase hover:bg-orange-50 transition-colors shadow-lg w-full sm:w-auto justify-center" />
           <a
             href="/ABIVYA GROUP'S NIMZ CITY FLYER.pdf"
             target="_blank"

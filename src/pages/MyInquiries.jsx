@@ -1,3 +1,4 @@
+import CallButton from '../components/CallButton';
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -227,12 +228,8 @@ export default function MyInquiries() {
               </div>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <Link
-                  to="/contact"
-                  className="btn-gold inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-sm font-bold tracking-widest uppercase shadow-lg shadow-orange-500/20"
-                >
-                  Submit Enquiry <ArrowRight size={15} />
-                </Link>
+                <CallButton
+                  className="btn-gold inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-sm font-bold tracking-widest uppercase shadow-lg shadow-orange-500/20" />
                 <Link
                   to="/projects"
                   className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-sm font-bold tracking-widest uppercase border border-orange-500/30 text-orange-400 hover:bg-orange-500/10 transition-all"
@@ -334,13 +331,8 @@ export default function MyInquiries() {
                   Need Help or Another Plot?
                 </p>
                 <p className="text-gray-500 text-sm mb-5">Responds within 24 hours · Free site visit included</p>
-                <Link
-                  to="/contact"
-                  className="btn-gold inline-flex items-center gap-2 px-8 py-3 rounded-xl text-xs font-bold tracking-widest uppercase shadow-lg shadow-orange-500/20"
-                >
-                  <Phone size={13} />
-                  New Enquiry
-                </Link>
+                <CallButton
+                  className="btn-gold inline-flex items-center gap-2 px-8 py-3 rounded-xl text-xs font-bold tracking-widest uppercase shadow-lg shadow-orange-500/20" />
               </div>
             </div>
           </div>

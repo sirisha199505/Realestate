@@ -1,153 +1,143 @@
-// ── Plot layout data — based on ABIVYA GROUP DTCP APPROVED LAYOUT
-// Plan in Sy.No. 65/P of Venkatapur Grampanchayat, Kohir Mandal, Sangareddy District
-// LP No. 102/2025/H  |  Total Plots: 96
+// ── NIMZ City plot data — from the DTCP approved layout
+// "VENKATAPUR LAYOUT DTCP 30-10-2025 R2.pdf", Sy.No. 65/P, Venkatapur, Kohir Mandal.
+// LP No. 102/2025/H · 95 plots.
+// Plots 1–5, 20–24 and 42–45 (14 plots) are mortgaged to the Grampanchayat per the DTCP plan.
+//
+// x, y = centre of the plot's numbered circle on public/layout-map.webp, in % of image width / height.
+// Generated from the PDF — sizes and positions should not be hand-edited.
 
-export const PLOTS_VERSION = 3; // bump this to force a localStorage reset
+export const PLOTS_VERSION = 4; // bump this to force a localStorage reset
 
-export const blocks = [
-  { id: 'A', label: 'Block A', description: 'Upper Diagonal Section',      road: "40' CC Road" },
-  { id: 'B', label: 'Block B', description: 'Upper Middle Section',         road: "40' CC Road" },
-  { id: 'C', label: 'Block C', description: 'Central Grid Section',         road: "33' CC Road" },
-  { id: 'D', label: 'Block D', description: 'Premium Corner — Beside NIMZ', road: "40' CC Road" },
-  { id: 'E', label: 'Block E', description: 'Lower Right Section',          road: "33' CC Road" },
-];
-
-function makePlot(plotNo, seqNo, block, facing, w, d) {
-  return {
-    id: `${block}-${plotNo}`,
-    plotNo,
-    seqNo,
-    block,
-    facing,
-    width: w,
-    depth: d,
-    area: Math.round((w * d) / 9),
-    status: 'available',
-    bookedBy: null,
-  };
-}
-
-// ── Block A — plots 1–18 (seqNo 1–18)
-const blockA = [
-  makePlot(1,  1,  'A', 'East', 36, 40),
-  makePlot(2,  2,  'A', 'East', 36, 40),
-  makePlot(3,  3,  'A', 'East', 36, 45),
-  makePlot(4,  4,  'A', 'East', 38, 45),
-  makePlot(5,  5,  'A', 'East', 38, 45),
-  makePlot(6,  6,  'A', 'East', 40, 45),
-  makePlot(7,  7,  'A', 'East', 40, 45),
-  makePlot(8,  8,  'A', 'East', 42, 45),
-  makePlot(9,  9,  'A', 'East', 42, 50),
-  makePlot(10, 10, 'A', 'West', 40, 45),
-  makePlot(11, 11, 'A', 'West', 40, 45),
-  makePlot(12, 12, 'A', 'West', 42, 45),
-  makePlot(13, 13, 'A', 'West', 42, 50),
-  makePlot(14, 14, 'A', 'West', 45, 50),
-  makePlot(15, 15, 'A', 'West', 45, 50),
-  makePlot(16, 16, 'A', 'West', 47, 50),
-  makePlot(17, 17, 'A', 'West', 47, 55),
-  makePlot(18, 18, 'A', 'West', 50, 55),
-];
-
-// ── Block B — plots 1–16 (seqNo 19–34)
-const blockB = [
-  makePlot(1,  19, 'B', 'South', 40, 45),
-  makePlot(2,  20, 'B', 'South', 40, 45),
-  makePlot(3,  21, 'B', 'South', 40, 45),
-  makePlot(4,  22, 'B', 'South', 40, 45),
-  makePlot(5,  23, 'B', 'South', 42, 45),
-  makePlot(6,  24, 'B', 'South', 42, 45),
-  makePlot(7,  25, 'B', 'South', 42, 45),
-  makePlot(8,  26, 'B', 'South', 42, 45),
-  makePlot(9,  27, 'B', 'South', 45, 45),
-  makePlot(10, 28, 'B', 'South', 45, 45),
-  makePlot(11, 29, 'B', 'South', 45, 50),
-  makePlot(12, 30, 'B', 'South', 45, 50),
-  makePlot(13, 31, 'B', 'South', 45, 50),
-  makePlot(14, 32, 'B', 'South', 48, 50),
-  makePlot(15, 33, 'B', 'South', 48, 50),
-  makePlot(16, 34, 'B', 'South', 50, 50),
-];
-
-// ── Block C — plots 1–25 (seqNo 35–59)
-const blockC = [
-  makePlot(1,  35, 'C', 'East', 36, 40),
-  makePlot(2,  36, 'C', 'East', 36, 40),
-  makePlot(3,  37, 'C', 'East', 36, 40),
-  makePlot(4,  38, 'C', 'East', 36, 40),
-  makePlot(5,  39, 'C', 'East', 38, 45),
-  makePlot(6,  40, 'C', 'East', 38, 45),
-  makePlot(7,  41, 'C', 'East', 38, 45),
-  makePlot(8,  42, 'C', 'East', 40, 45),
-  makePlot(9,  43, 'C', 'East', 40, 45),
-  makePlot(10, 44, 'C', 'East', 40, 45),
-  makePlot(11, 45, 'C', 'East', 40, 45),
-  makePlot(12, 46, 'C', 'East', 40, 50),
-  makePlot(13, 47, 'C', 'West', 36, 40),
-  makePlot(14, 48, 'C', 'West', 36, 40),
-  makePlot(15, 49, 'C', 'West', 36, 40),
-  makePlot(16, 50, 'C', 'West', 36, 40),
-  makePlot(17, 51, 'C', 'West', 38, 45),
-  makePlot(18, 52, 'C', 'West', 38, 45),
-  makePlot(19, 53, 'C', 'West', 40, 45),
-  makePlot(20, 54, 'C', 'West', 40, 45),
-  makePlot(21, 55, 'C', 'West', 40, 45),
-  makePlot(22, 56, 'C', 'West', 40, 45),
-  makePlot(23, 57, 'C', 'West', 42, 50),
-  makePlot(24, 58, 'C', 'West', 42, 50),
-  makePlot(25, 59, 'C', 'West', 42, 50),
-];
-
-// ── Block D — plots 1–12 (seqNo 60–71)
-const blockD = [
-  makePlot(1,  60, 'D', 'East', 40, 90),
-  makePlot(2,  61, 'D', 'East', 40, 90),
-  makePlot(3,  62, 'D', 'East', 40, 85),
-  makePlot(4,  63, 'D', 'East', 40, 80),
-  makePlot(5,  64, 'D', 'East', 42, 75),
-  makePlot(6,  65, 'D', 'East', 42, 75),
-  makePlot(7,  66, 'D', 'East', 42, 70),
-  makePlot(8,  67, 'D', 'East', 45, 70),
-  makePlot(9,  68, 'D', 'East', 45, 65),
-  makePlot(10, 69, 'D', 'East', 45, 65),
-  makePlot(11, 70, 'D', 'East', 47, 60),
-  makePlot(12, 71, 'D', 'East', 47, 60),
-];
-
-// ── Block E — plots 1–25 (seqNo 72–96)
-const blockE = [
-  makePlot(1,  72, 'E', 'South', 35, 40),
-  makePlot(2,  73, 'E', 'South', 35, 40),
-  makePlot(3,  74, 'E', 'South', 36, 40),
-  makePlot(4,  75, 'E', 'South', 36, 40),
-  makePlot(5,  76, 'E', 'South', 36, 42),
-  makePlot(6,  77, 'E', 'South', 36, 42),
-  makePlot(7,  78, 'E', 'South', 38, 42),
-  makePlot(8,  79, 'E', 'South', 38, 45),
-  makePlot(9,  80, 'E', 'South', 38, 45),
-  makePlot(10, 81, 'E', 'South', 40, 45),
-  makePlot(11, 82, 'E', 'South', 40, 45),
-  makePlot(12, 83, 'E', 'North', 35, 40),
-  makePlot(13, 84, 'E', 'North', 35, 40),
-  makePlot(14, 85, 'E', 'North', 36, 40),
-  makePlot(15, 86, 'E', 'North', 36, 40),
-  makePlot(16, 87, 'E', 'North', 36, 42),
-  makePlot(17, 88, 'E', 'North', 38, 42),
-  makePlot(18, 89, 'E', 'North', 38, 42),
-  makePlot(19, 90, 'E', 'North', 38, 45),
-  makePlot(20, 91, 'E', 'North', 40, 45),
-  makePlot(21, 92, 'E', 'North', 40, 45),
-  makePlot(22, 93, 'E', 'North', 42, 45),
-  makePlot(23, 94, 'E', 'North', 42, 48),
-  makePlot(24, 95, 'E', 'North', 45, 48),
-  makePlot(25, 96, 'E', 'North', 45, 50),
-];
-
-export const allPlots = [...blockA, ...blockB, ...blockC, ...blockD, ...blockE];
-// Total: 18 + 16 + 25 + 12 + 25 = 96 plots — ALL AVAILABLE
+export const MAP_IMAGE  = '/layout-map.webp';
+export const MAP_ASPECT = '1700 / 1515';
 
 export const STATUS = {
-  available: { label: 'Available', bg: 'bg-green-500/80',  border: 'border-green-400',  text: 'text-green-400',  fill: '#22c55e', stroke: '#16a34a' },
-  booked:    { label: 'Booked',    bg: 'bg-yellow-500/80', border: 'border-yellow-400', text: 'text-yellow-400', fill: '#eab308', stroke: '#ca8a04' },
-  sold:      { label: 'Sold',      bg: 'bg-red-500/80',    border: 'border-red-400',    text: 'text-red-400',    fill: '#ef4444', stroke: '#dc2626' },
+  available: { label: 'Available',  fill: '#22c55e' },
+  booked:    { label: 'Booked',     fill: '#eab308' },
+  sold:      { label: 'Sold',       fill: '#ef4444' },
+  mortgaged: { label: 'Mortgaged',  fill: '#94a3b8' },
+};
+
+const RAW = [
+  [1, 250, 68.59, 43.56],
+  [2, 281, 68.59, 47.01],
+  [3, 312, 68.59, 50.45],
+  [4, 343, 68.59, 53.89],
+  [5, 487, 68.59, 57.33],
+  [6, 885, 69.92, 62.65],
+  [7, 385, 71.31, 68.36],
+  [8, 354, 72.12, 71.97],
+  [9, 324, 72.82, 75.02],
+  [10, 296, 73.60, 78.46],
+  [11, 266, 74.37, 81.84],
+  [12, 237, 75.17, 85.35],
+  [13, 149, 75.80, 88.12],
+  [14, 126, 76.37, 90.64],
+  [15, 266, 64.15, 43.54],
+  [16, 266, 64.15, 46.98],
+  [17, 266, 64.15, 50.42],
+  [18, 266, 64.15, 53.87],
+  [19, 343, 64.15, 57.31],
+  [20, 222, 57.48, 43.54],
+  [21, 222, 57.48, 46.98],
+  [22, 222, 57.48, 51.02],
+  [23, 222, 57.48, 55.14],
+  [24, 259, 57.48, 59.51],
+  [25, 233, 36.90, 25.32],
+  [26, 186, 36.91, 29.33],
+  [27, 186, 36.91, 32.77],
+  [28, 210, 36.91, 36.20],
+  [29, 250, 33.79, 25.13],
+  [30, 200, 33.79, 29.13],
+  [31, 200, 33.79, 32.58],
+  [32, 225, 33.79, 36.01],
+  [33, 250, 27.70, 25.32],
+  [34, 200, 27.60, 29.20],
+  [35, 340, 27.60, 33.69],
+  [36, 250, 24.26, 25.32],
+  [37, 200, 24.14, 29.20],
+  [38, 240, 24.14, 32.69],
+  [39, 305, 17.71, 25.39],
+  [40, 312, 17.71, 29.66],
+  [41, 436, 13.61, 26.33],
+  [42, 305, 6.79, 17.38],
+  [43, 230, 6.79, 14.29],
+  [44, 230, 6.79, 11.19],
+  [45, 230, 6.79, 8.09],
+  [46, 230, 6.79, 5.00],
+  [47, 368, 13.54, 7.74],
+  [48, 220, 13.54, 11.90],
+  [49, 220, 13.54, 15.00],
+  [50, 250, 13.54, 18.01],
+  [51, 250, 17.76, 18.01],
+  [52, 220, 17.76, 15.00],
+  [53, 201, 17.76, 12.08],
+  [54, 257, 17.76, 8.68],
+  [55, 254, 24.18, 11.41],
+  [56, 180, 24.18, 14.80],
+  [57, 200, 24.18, 17.90],
+  [58, 200, 27.62, 18.00],
+  [59, 360, 27.62, 13.67],
+  [60, 309, 43.62, 20.77],
+  [61, 222, 43.73, 24.66],
+  [62, 183, 43.73, 27.44],
+  [63, 183, 43.73, 30.34],
+  [64, 183, 43.66, 33.17],
+  [65, 239, 43.66, 36.26],
+  [66, 239, 47.52, 36.26],
+  [67, 183, 47.52, 33.36],
+  [68, 183, 47.52, 30.26],
+  [69, 183, 47.52, 27.37],
+  [70, 222, 47.52, 24.66],
+  [71, 230, 47.48, 21.08],
+  [72, 178, 53.88, 23.60],
+  [73, 200, 53.88, 26.73],
+  [74, 200, 53.88, 29.83],
+  [75, 200, 53.88, 32.76],
+  [76, 250, 53.88, 36.26],
+  [77, 250, 57.71, 36.26],
+  [78, 200, 57.71, 32.73],
+  [79, 200, 57.71, 29.63],
+  [80, 338, 57.71, 25.57],
+  [81, 189, 63.92, 26.97],
+  [82, 200, 63.92, 30.03],
+  [83, 200, 63.92, 33.12],
+  [84, 250, 63.83, 36.26],
+  [85, 222, 76.92, 50.19],
+  [86, 222, 77.36, 53.69],
+  [87, 222, 77.91, 56.97],
+  [88, 189, 78.38, 60.07],
+  [89, 189, 78.86, 62.83],
+  [90, 430, 81.25, 65.98],
+  [91, 189, 82.40, 62.13],
+  [92, 189, 81.87, 59.33],
+  [93, 200, 81.35, 56.33],
+  [94, 200, 80.95, 52.97],
+  [95, 200, 80.44, 49.58],
+];
+
+export const allPlots = RAW.map(([no, sqYards, x, y]) => ({
+  id: `P-${no}`,
+  seqNo: no,
+  sqYards,
+  x,
+  y,
+  status: [1, 2, 3, 4, 5, 20, 21, 22, 23, 24, 42, 43, 44, 45].includes(no) ? 'mortgaged' : 'available',
+  bookedBy: null,
+}));
+
+// Figures printed on the DTCP layout sheet
+export const LAYOUT_INFO = {
+  title: 'Proposed layout plan in Sy.No. 65/P of Venkatapur Grampanchayat, Kohir Mandal, Sangareddy District',
+  totalSiteArea: 'Ac. 9.220 Cents (44,624.80 Sq.Yds)',
+  plots: 95,
+  scale: '1" = 66\'-0"',
+  landUse: [
+    // [description, acres, sq.yds, %]
+    ['Open space',   '0.852', '4,126',    '10.10'],
+    ['Roads',        '2.388', '11,558.5', '28.29'],
+    ['Plotted area', '5.201', '25,172',   '61.61'],
+    ['Layout area',  '8.441', '40,856',   '100.00'],
+  ],
+  mortgaged: 'Plot Nos. 01 to 05, 20 to 24, 42 to 45 (14 plots, 3,956 Sq.Yds — 15.71% of plotted area) are mortgaged to the Grampanchayat.',
 };

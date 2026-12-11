@@ -38,7 +38,6 @@ export default function Footer() {
               { to: '/layout-plan', label: 'Layout Plan' },
               { to: '/gallery', label: 'Gallery' },
               { to: '/location', label: 'Location' },
-              { to: '/contact', label: 'Contact Us' },
               { to: '/client-login', label: 'My Inquiries' },
             ].map(link => (
               <li key={link.to}>

@@ -1,7 +1,7 @@
+import CallButton from './CallButton';
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { useTheme } from '../context/ThemeContext';
-import { Menu, X, Sun, Moon } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { propertyInfo } from '../data/propertyData';
 
 function AbivyaIcon({ size = 30 }) {
@@ -53,13 +53,11 @@ const NAV_LINKS = [
   { to: '/layout-plan', label: 'Layout Plan' },
   { to: '/gallery',     label: 'Gallery' },
   { to: '/location',    label: 'Location' },
-  { to: '/contact',     label: 'Contact' },
 ];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { theme, toggleTheme }  = useTheme();
-  const isLight = theme === 'light';
+  const isLight = false; // light mode removed — site is dark only
   const location = useLocation();
 
   const isActive = (path) => location.pathname === path;
@@ -136,20 +134,9 @@ export default function Navbar() {
 
         {/* Right side */}
         <div className="hidden xl:flex items-center gap-3 flex-shrink-0">
-          <button
-            onClick={toggleTheme}
-            title={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-            className={`p-2 rounded-xl border transition-all ${isLight
-              ? 'border-black/10 text-amber-600 hover:bg-black/5'
-              : 'border-white/10 text-gray-400 hover:text-amber-400 hover:border-white/20'}`}
-          >
-            {isLight ? <Moon size={16} /> : <Sun size={16} />}
-          </button>
 
-          <Link to="/contact"
-            className="btn-gold px-5 py-2 text-[11px] rounded-lg font-bold tracking-widest uppercase whitespace-nowrap">
-            Book Site Visit
-          </Link>
+          <CallButton
+            className="btn-gold px-5 py-2 text-[11px] rounded-lg font-bold tracking-widest uppercase whitespace-nowrap" />
         </div>
 
         {/* Tablet nav */}
@@ -167,19 +154,11 @@ export default function Navbar() {
             </Link>
           ))}
         </div>
-        <Link to="/contact"
-          className="hidden lg:flex xl:hidden btn-gold px-5 py-2.5 text-[12px] rounded-lg font-bold tracking-widest uppercase whitespace-nowrap flex-shrink-0">
-          Book Visit
-        </Link>
+        <CallButton
+          className="hidden lg:flex xl:hidden btn-gold px-5 py-2.5 text-[12px] rounded-lg font-bold tracking-widest uppercase whitespace-nowrap flex-shrink-0" />
 
-        {/* Mobile: theme toggle + hamburger */}
+        {/* Mobile: hamburger */}
         <div className="lg:hidden flex items-center gap-2 ml-auto">
-          <button
-            onClick={toggleTheme}
-            className={`p-1.5 rounded-lg transition-colors ${isLight ? 'text-amber-600' : 'text-gray-400 hover:text-amber-400'}`}
-          >
-            {isLight ? <Moon size={18} /> : <Sun size={18} />}
-          </button>
           <button
             className={`transition-colors p-1 ${isLight ? 'text-gray-700 hover:text-gray-900' : 'text-gray-300 hover:text-white'}`}
             onClick={() => setMenuOpen(!menuOpen)}
@@ -207,24 +186,10 @@ export default function Navbar() {
             ))}
 
             <div className="pt-3 flex flex-col gap-2">
-              <Link
-                to="/contact"
+              <CallButton
                 onClick={() => setMenuOpen(false)}
                 className="btn-gold text-center py-3 rounded-xl text-xs font-bold tracking-widest uppercase"
-              >
-                Book a Free Site Visit
-              </Link>
-              <button
-                onClick={toggleTheme}
-                className={`flex items-center gap-3 py-2.5 px-4 rounded-xl text-sm font-medium border transition-colors ${isLight
-                  ? 'border-black/10 text-gray-700 hover:bg-black/5'
-                  : 'border-white/10 text-gray-400 hover:text-white hover:bg-white/5'}`}
-              >
-                {isLight
-                  ? <><Sun size={15} className="text-amber-500" /> Switch to Dark Mode</>
-                  : <><Moon size={15} className="text-indigo-400" /> Switch to Light Mode</>
-                }
-              </button>
+              />
             </div>
           </div>
         </div>

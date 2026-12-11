@@ -3,9 +3,8 @@ import { createContext, useContext, useState, useEffect } from 'react';
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() =>
-    localStorage.getItem('abivya_theme') || 'dark'
-  );
+  // Light mode was removed from the site; always dark (also resets anyone who had picked light).
+  const [theme, setTheme] = useState('dark');
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);

@@ -1,3 +1,4 @@
+import CallButton from '../components/CallButton';
 import { Link } from 'react-router-dom';
 import { propertyInfo, galleryImages } from '../data/propertyData';
 import { CheckCircle, Phone, ArrowRight, Star, Shield, TrendingUp, Download, Eye } from 'lucide-react';
@@ -18,116 +19,64 @@ function SectionHeader({ kicker, title, highlight }) {
 }
 
 export default function Home() {
-  const { projectHighlights, locationAdvantages, contact, approvalDetails, rera } = propertyInfo;
+  const { projectHighlights, locationAdvantages, approvalDetails, rera } = propertyInfo;
 
   return (
     <div className="bg-[#0d0d1a] w-full">
 
       {/* ══ HERO ══ */}
-      <section
-        className="relative min-h-[calc(100vh-112px)] flex items-center justify-center overflow-hidden"
-        style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0d0d1a]/70 via-[#0d0d1a]/50 to-[#0d0d1a]/60" />
-        <div className="relative z-10 text-center px-4 sm:px-6 max-w-4xl mx-auto py-12">
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
-            <div className="inline-flex items-center gap-2 bg-orange-500/20 border border-orange-500/40 px-5 py-2 rounded-full">
-              <Shield size={13} className="text-orange-400" />
-              <span className="text-orange-400 text-xs font-bold tracking-widest uppercase">
-                DTCP Approved — {approvalDetails.lpNo}
-              </span>
-            </div>
-            <a
-              href={rera.website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-green-500/15 border border-green-500/40 px-5 py-2 rounded-full hover:bg-green-500/25 transition-colors"
-            >
-              <span className="text-green-400 text-xs font-bold tracking-widest uppercase">
-                🏛️ RERA Regd. No: {rera.registrationNo}
-              </span>
-            </a>
-          </div>
+      <section className="relative min-h-[calc(100vh-112px)] flex items-center justify-center overflow-hidden">
+        <div
+          className="hero-bg absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url('/hero-layout.webp')" }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0d0d1a]/75 via-[#0d0d1a]/35 to-[#0d0d1a]" />
 
-          <p className="text-gray-400 text-xs sm:text-sm tracking-[6px] uppercase font-medium mb-5">
-            ABIVYA GROUP PRESENTS
+        <div className="relative z-10 text-center px-6 max-w-3xl mx-auto py-16">
+          <p className="hero-in text-gray-300 text-xs sm:text-sm tracking-[6px] uppercase mb-6" style={{ animationDelay: '0.1s' }}>
+            Abivya Group presents
           </p>
 
-          <div className="flex items-center justify-center mb-5">
-            <svg width="70" height="63" viewBox="0 0 90 82" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <polygon points="45,2 8,28 82,28" fill="#00B4C8" />
-              <rect x="37" y="12" width="6" height="5" fill="white" opacity="0.5" rx="1" />
-              <rect x="48" y="12" width="6" height="5" fill="white" opacity="0.5" rx="1" />
-              <rect x="6" y="30" width="11" height="48" fill="#F47920" rx="1" />
-              <polygon points="6,30 17,30 42,68 42,78 31,78 6,40" fill="#F47920" />
-              <rect x="31" y="30" width="11" height="48" fill="#F47920" rx="1" />
-              <path d="M83,36 C68,30 52,36 52,55 C52,74 68,80 83,74"
-                stroke="#1A2B6B" strokeWidth="12" strokeLinecap="round" fill="none" />
-            </svg>
-          </div>
-
           <h1
-            className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight mb-3 leading-none"
-            style={{ fontFamily: 'Playfair Display, serif' }}
+            className="hero-in text-6xl sm:text-8xl font-black tracking-tight leading-none"
+            style={{ fontFamily: 'Playfair Display, serif', animationDelay: '0.3s' }}
           >
             <span className="text-white">NIMZ </span>
             <span className="text-orange-400">CITY</span>
           </h1>
 
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="w-16 sm:w-24 h-px bg-orange-500/40" />
-            <p className="text-gray-300 font-bold text-xs sm:text-sm tracking-[3px] uppercase">KOHIR, SANGAREDDY.</p>
-            <div className="w-16 sm:w-24 h-px bg-orange-500/40" />
-          </div>
+          <div className="hero-line w-24 h-0.5 bg-orange-500 mx-auto my-6" style={{ animationDelay: '0.7s' }} />
 
-          <p className="text-orange-300 text-base sm:text-lg italic font-medium mb-1">
-            "NIMZ Advantage, Assured Growth"
-          </p>
-          <p className="text-gray-400 text-sm font-medium mb-1">
-            DTCP Approved Residential Villa Plots Beside NIMZ
-          </p>
-          <p className="text-green-400 text-xs font-semibold mb-8">
-            RERA Regd. No. P01100010688
+          <p className="hero-in text-gray-200 text-base sm:text-lg" style={{ animationDelay: '0.8s' }}>
+            DTCP approved villa plots in Kohir, Sangareddy — beside NIMZ.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
-            <span className="bg-orange-500 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg shadow-orange-500/30">
-              ✅ Spot Registration
-            </span>
-            <span className="bg-teal-600 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg shadow-teal-600/30">
-              🏦 Bank Loan Available
-            </span>
-            <span className="bg-[#1a1a3e] border border-orange-500/40 text-orange-300 text-xs font-bold px-4 py-2 rounded-full">
-              {approvalDetails.syNo} — {approvalDetails.village}
-            </span>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link to="/contact" className="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase flex items-center gap-2 shadow-lg shadow-orange-500/30">
-              Book a FREE Site Visit <ArrowRight size={15} />
+          <div className="hero-in flex flex-col sm:flex-row items-center justify-center gap-3 mt-10" style={{ animationDelay: '1.05s' }}>
+            <CallButton className="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase w-full sm:w-auto" />
+            <Link to="/layout-plan" className="btn-outline-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase w-full sm:w-auto text-center">
+              View Layout Plan
             </Link>
-            <Link to="/projects" className="btn-outline-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase">
-              View projects
-            </Link>
-            <a
-              href="/ABIVYA GROUP'S NIMZ CITY FLYER.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-8 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase border border-white/20 text-gray-300 hover:text-white hover:border-white/40 hover:bg-white/5 transition-all duration-200"
-            >
-              <Download size={15} />
-              Brochure
-            </a>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-12 flex flex-col items-center gap-2 animate-bounce">
-            <div className="w-px h-8 bg-orange-500/40" />
-            <p className="text-gray-500 text-[10px] tracking-widest">SCROLL TO EXPLORE</p>
-          </div>
+      {/* ══ APPROVALS STRIP (moved out of hero) ══ */}
+      <section className="border-y border-white/10 bg-[#0a0a14] px-4 py-5">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs sm:text-sm">
+          <span className="inline-flex items-center gap-2 text-orange-400 font-semibold">
+            <Shield size={14} /> DTCP Approved — {approvalDetails.lpNo}
+          </span>
+          <a href={rera.website} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-green-400 font-semibold hover:underline">
+            <CheckCircle size={14} /> RERA Regd. No. {rera.registrationNo}
+          </a>
+          <span className="text-gray-300">Spot Registration</span>
+          <span className="text-gray-300">Bank Loan Available</span>
+          <span className="text-gray-400">{approvalDetails.syNo} — {approvalDetails.village}</span>
+          <a href="/ABIVYA GROUP'S NIMZ CITY FLYER.pdf" target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-gray-300 hover:text-white">
+            <Download size={14} /> Brochure
+          </a>
         </div>
       </section>
 
@@ -409,20 +358,8 @@ export default function Home() {
           <p className="text-gray-300 mb-1 text-base font-medium">Spot Registration & Bank Loan Available</p>
           <p className="text-orange-300 italic mb-10 text-base">— "NIMZ Advantage, Assured Growth" —</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              to="/contact"
-              className="btn-gold px-10 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase flex items-center gap-2 shadow-lg shadow-orange-500/30 w-full sm:w-auto justify-center"
-            >
-              <Phone size={15} />
-              Contact Us Now
-            </Link>
-            <a
-              href={`tel:${contact.phones[0].replace(/\s/g, '')}`}
-              className="btn-outline-gold px-10 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase flex items-center gap-2 w-full sm:w-auto justify-center"
-            >
-              <Phone size={15} />
-              {contact.phones[0]}
-            </a>
+            <CallButton
+              className="btn-gold px-10 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase flex items-center gap-2 shadow-lg shadow-orange-500/30 w-full sm:w-auto justify-center" />
           </div>
         </div>
       </section>

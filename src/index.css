@@ -1,12 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 html, body {
   width: 100%;
   min-height: 100vh;
@@ -294,4 +288,34 @@ input, textarea, select {
 .nav-link:hover::after,
 .nav-link.active::after {
   width: 100%;
+}
+
+/* ── Hero animations ── */
+@keyframes heroZoom {
+  from { transform: scale(1.12); }
+  to   { transform: scale(1); }
+}
+@keyframes heroDrift {
+  from { transform: scale(1) translate(0, 0); }
+  to   { transform: scale(1.08) translate(-2%, -1.5%); }
+}
+/* zoom in on load, then a slow, endless drift over the aerial view */
+.hero-bg {
+  animation: heroZoom 6s ease-out forwards, heroDrift 30s ease-in-out 6s infinite alternate;
+  will-change: transform;
+}
+
+.hero-in {
+  opacity: 0;
+  animation: fadeInUp 0.9s cubic-bezier(.2,.7,.2,1) forwards;
+}
+
+@keyframes lineGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.hero-line { transform: scaleX(0); animation: lineGrow 0.9s ease forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg, .hero-in, .hero-line { animation: none; opacity: 1; transform: none; }
 }
