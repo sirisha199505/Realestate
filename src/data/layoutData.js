@@ -15,7 +15,7 @@ export const STATUS = {
   available: { label: 'Available',  fill: '#22c55e' },
   booked:    { label: 'Booked',     fill: '#eab308' },
   sold:      { label: 'Sold',       fill: '#ef4444' },
-  mortgaged: { label: 'Mortgaged',  fill: '#94a3b8' },
+  mortgaged: { label: 'On Hold',    fill: '#94a3b8' }, // mortgaged to the Grampanchayat per DTCP
 };
 
 const RAW = [
@@ -139,5 +139,5 @@ export const LAYOUT_INFO = {
     ['Plotted area', '5.201', '25,172',   '61.61'],
     ['Layout area',  '8.441', '40,856',   '100.00'],
   ],
-  mortgaged: 'Plot Nos. 01 to 05, 20 to 24, 42 to 45 (14 plots, 3,956 Sq.Yds — 15.71% of plotted area) are mortgaged to the Grampanchayat.',
+  mortgaged: 'Plot Nos. 1 to 5, 20 to 24 and 42 to 45 (14 plots) are on hold with the Grampanchayat as per DTCP rules. They will open for sale once released.',
 };

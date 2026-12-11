@@ -1,3 +1,4 @@
+import BrochureLink from '../components/BrochureLink';
 import CallButton from '../components/CallButton';
 import { Link } from 'react-router-dom';
 import { propertyInfo, galleryImages } from '../data/propertyData';
@@ -57,6 +58,10 @@ export default function Home() {
               View Layout Plan
             </Link>
           </div>
+
+          <div className="hero-in mt-5" style={{ animationDelay: '1.25s' }}>
+            <BrochureLink iconSize={14} className="text-gray-300 hover:text-white text-sm underline-offset-4 hover:underline" />
+          </div>
         </div>
       </section>
 
@@ -73,10 +78,7 @@ export default function Home() {
           <span className="text-gray-300">Spot Registration</span>
           <span className="text-gray-300">Bank Loan Available</span>
           <span className="text-gray-400">{approvalDetails.syNo} — {approvalDetails.village}</span>
-          <a href="/ABIVYA GROUP'S NIMZ CITY FLYER.pdf" target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-gray-300 hover:text-white">
-            <Download size={14} /> Brochure
-          </a>
+          <BrochureLink iconSize={14} label="Brochure" className="text-gray-300 hover:text-white" />
         </div>
       </section>
 

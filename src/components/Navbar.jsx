@@ -1,51 +1,11 @@
+import { AbivyaIcon, NcIcon } from './BrandIcons';
 import CallButton from './CallButton';
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { propertyInfo } from '../data/propertyData';
 
-function AbivyaIcon({ size = 30 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 60 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="2" y="8"  width="16" height="44" fill="#1E3A5F" rx="1" />
-      <rect x="4" y="12" width="3"  height="4"  fill="#5B9BD5" opacity="0.9" />
-      <rect x="9" y="12" width="3"  height="4"  fill="#5B9BD5" opacity="0.9" />
-      <rect x="4" y="20" width="3"  height="4"  fill="#5B9BD5" opacity="0.9" />
-      <rect x="9" y="20" width="3"  height="4"  fill="#5B9BD5" opacity="0.9" />
-      <rect x="4" y="28" width="3"  height="4"  fill="#5B9BD5" opacity="0.9" />
-      <rect x="9" y="28" width="3"  height="4"  fill="#5B9BD5" opacity="0.9" />
-      <rect x="20" y="0" width="20" height="52" fill="#1A4F8A" rx="1" />
-      <rect x="23" y="4"  width="4" height="5"  fill="#7EC8E3" />
-      <rect x="31" y="4"  width="4" height="5"  fill="#7EC8E3" />
-      <rect x="23" y="14" width="4" height="5"  fill="#7EC8E3" />
-      <rect x="31" y="14" width="4" height="5"  fill="#7EC8E3" />
-      <rect x="23" y="24" width="4" height="5"  fill="#7EC8E3" />
-      <rect x="31" y="24" width="4" height="5"  fill="#7EC8E3" />
-      <rect x="23" y="34" width="4" height="5"  fill="#7EC8E3" />
-      <rect x="31" y="34" width="4" height="5"  fill="#7EC8E3" />
-      <rect x="42" y="14" width="16" height="38" fill="#1E3A5F" rx="1" />
-      <rect x="44" y="18" width="3"  height="4"  fill="#5B9BD5" opacity="0.9" />
-      <rect x="50" y="18" width="3"  height="4"  fill="#5B9BD5" opacity="0.9" />
-      <rect x="44" y="26" width="3"  height="4"  fill="#5B9BD5" opacity="0.9" />
-      <rect x="50" y="26" width="3"  height="4"  fill="#5B9BD5" opacity="0.9" />
-      <rect x="44" y="34" width="3"  height="4"  fill="#5B9BD5" opacity="0.9" />
-      <rect x="50" y="34" width="3"  height="4"  fill="#5B9BD5" opacity="0.9" />
-    </svg>
-  );
-}
 
-function NcIcon({ size = 26 }) {
-  return (
-    <svg width={size} height={size * 0.9} viewBox="0 0 50 45" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="25,1 6,14 44,14" fill="#00B4C8" />
-      <rect x="4"  y="16" width="5" height="22" fill="#F47920" rx="0.5" />
-      <polygon points="4,16 9,16 20,32 20,38 15,38 4,22" fill="#F47920" />
-      <rect x="15" y="16" width="5" height="22" fill="#F47920" rx="0.5" />
-      <path d="M41,19 C33,16 26,20 26,28 C26,36 33,40 41,37"
-        stroke="#1A2B6B" strokeWidth="6" strokeLinecap="round" fill="none" />
-    </svg>
-  );
-}
 
 const NAV_LINKS = [
   { to: '/',            label: 'Home' },
@@ -102,13 +62,13 @@ export default function Navbar() {
 
         {/* Logo */}
         <Link to="/" className="flex items-center gap-3 flex-shrink-0 min-w-0">
-          <AbivyaIcon size={32} />
+          <AbivyaIcon size={34} />
           <div className="leading-[1.15]">
-            <p className="text-white font-black text-[14px] tracking-[3px]">ABIVYA</p>
-            <p className="text-orange-400 font-bold text-[10px] tracking-[5px]">GROUP</p>
+            <p className="text-orange-400 font-black text-[15px] tracking-[3px]">ABIVYA</p>
+            <p className="text-gray-300 font-semibold text-[10px] tracking-[6px]">GROUP</p>
           </div>
-          <div className="w-px h-8 bg-white/15 mx-2 hidden sm:block" />
-          <NcIcon size={28} className="hidden sm:block" />
+          <div className="w-px h-9 bg-white/15 mx-3 hidden sm:block" />
+          <NcIcon size={24} className="hidden sm:block" />
           <div className="leading-[1.15] hidden sm:block">
             <p className="text-white font-black text-[14px] tracking-wide">
               NIMZ <span className="text-orange-400">CITY</span>

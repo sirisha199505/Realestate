@@ -1,3 +1,4 @@
+import BrochureLink from '../components/BrochureLink';
 import CallButton from '../components/CallButton';
 import { Link } from 'react-router-dom';
 import { propertyInfo } from '../data/propertyData';
@@ -305,15 +306,7 @@ export default function Project() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <CallButton
             className="inline-flex items-center gap-2 bg-white text-orange-600 font-black px-10 py-3.5 rounded-xl text-sm tracking-wider uppercase hover:bg-orange-50 transition-colors shadow-lg w-full sm:w-auto justify-center" />
-          <a
-            href="/ABIVYA GROUP'S NIMZ CITY FLYER.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-orange-600/80 text-white font-black px-10 py-3.5 rounded-xl text-sm tracking-wider uppercase hover:bg-orange-700 transition-colors border border-white/20 w-full sm:w-auto justify-center"
-          >
-            <Download size={16} />
-            Download Brochure
-          </a>
+          <BrochureLink iconSize={16} className="inline-flex items-center gap-2 bg-orange-600/80 text-white font-black px-10 py-3.5 rounded-xl text-sm tracking-wider uppercase hover:bg-orange-700 transition-colors border border-white/20 w-full sm:w-auto justify-center" />
         </div>
       </section>
 

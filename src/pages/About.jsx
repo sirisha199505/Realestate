@@ -1,3 +1,4 @@
+import BrochureLink from '../components/BrochureLink';
 import { Link } from 'react-router-dom';
 import { MapPin, Clock, Shield, FileCheck } from 'lucide-react';
 import CallButton from '../components/CallButton';
@@ -77,6 +78,7 @@ export default function About() {
           </div>
           <div className="flex flex-col sm:items-end justify-center gap-3">
             <CallButton className="btn-gold px-6 py-3 rounded-xl text-sm font-bold tracking-wider uppercase" />
+            <BrochureLink iconSize={14} className="text-gray-300 hover:text-white" />
             <Link to="/layout-plan" className="text-orange-400 hover:underline">See plot availability →</Link>
           </div>
         </div>

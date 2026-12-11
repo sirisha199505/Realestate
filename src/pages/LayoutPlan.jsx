@@ -85,7 +85,7 @@ function PlotModal({ plot, onClose, onUpdate, isAdmin }) {
 
           {plot.status === 'mortgaged' && (
             <p className="text-gray-400 text-center">
-              Mortgaged to the Grampanchayat as per the DTCP approval. It will be open for sale once released.
+              This plot is on hold and not for sale right now. It will open for sale later.
             </p>
           )}
 
