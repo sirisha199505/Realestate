@@ -1,5 +1,6 @@
 import BrochureLink from '../components/BrochureLink';
 import CallButton from '../components/CallButton';
+import { HeroFrame, HeroTitle, Reveal } from '../components/HeroParts';
 import { Link } from 'react-router-dom';
 import { propertyInfo } from '../data/propertyData';
 import { MapPin, ArrowRight, Shield, Download, Clock, FileCheck, Home, Layers } from 'lucide-react';
@@ -21,7 +22,7 @@ function SectionTitle({ kicker, title, highlight, sub }) {
 }
 
 export default function Project() {
-  const { approvalDetails, projectHighlights, rera, locationAdvantages } = propertyInfo;
+  const { approvalDetails, projectHighlights, rera, locationAdvantages, tagline, location, projectHero } = propertyInfo;
 
   const plotTypes = [
     { size: '100 Sq Yds', dim: '25×36 ft', type: 'Standard',  highlight: false },
@@ -35,45 +36,23 @@ export default function Project() {
     <div className="bg-[#0d0d1a] min-h-screen pb-20 w-full">
 
       {/* ── Hero ── */}
-      <section
-        className="relative flex items-start justify-center px-4 text-center overflow-hidden"
-        style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1920&q=80')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0d0d1a]/95 via-[#0d0d1a]/85 to-[#0d0d1a]/92" />
-        <div className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: 'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)',
-            backgroundSize: '40px 40px',
-          }}
-        />
-        <div className="relative z-10 w-full max-w-2xl mx-auto pt-8 pb-10 flex flex-col items-center gap-4">
-          <div className="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/25 px-5 py-2 rounded-full">
-            <Shield size={10} className="text-orange-400" />
-            <span className="text-orange-400 text-[10px] font-black tracking-[3px] uppercase">Our Offering</span>
-          </div>
-          <h1
-            className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight"
-            style={{ fontFamily: 'Playfair Display, serif' }}
-          >
-            NIMZ <span className="text-orange-400">CITY</span>
-          </h1>
-          <p className="text-gray-300 text-base sm:text-lg">
-            DTCP Approved Residential Villa Plots Beside NIMZ
+      <HeroFrame image={projectHero.image} className="hero-aerial min-h-[70svh]">
+        <Reveal step={0} className="flex items-center gap-2 text-xs font-bold tracking-[4px] uppercase mb-5">
+          <Shield size={14} className="text-orange-600" /> Our Offering
+        </Reveal>
+
+        <HeroTitle />
+
+        <Reveal step={4} className="text-base sm:text-lg font-medium leading-relaxed max-w-md">
+          {tagline}
+        </Reveal>
+        <Reveal step={5} className="mt-4 space-y-2 text-sm font-semibold">
+          <p className="text-green-800">RERA Regd. No. {rera.registrationNo}</p>
+          <p className="flex items-center gap-2">
+            <MapPin size={14} className="text-orange-600" /> {location}
           </p>
-          <p className="text-green-400 text-xs font-semibold">
-            RERA Regd. No. P01100010688
-          </p>
-          <div className="flex items-center justify-center gap-2 text-gray-400 text-sm">
-            <MapPin size={14} className="text-orange-400" />
-            <span>Kohir, Sangareddy District, Telangana</span>
-          </div>
-        </div>
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-orange-500/20 to-transparent" />
-      </section>
+        </Reveal>
+      </HeroFrame>
 
       {/* ── Legal Info Strip ── */}
       <section className="bg-[#1a1a3e] py-4 px-4 sm:px-8 lg:px-12 border-b border-orange-500/10">

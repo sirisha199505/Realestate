@@ -58,65 +58,42 @@ export default function Navbar() {
       </div>
 
       {/* ── Main bar ── */}
-      <div className="max-w-screen-xl mx-auto px-6 sm:px-10 h-[68px] flex items-center justify-between gap-8">
+      <div className="max-w-screen-xl mx-auto px-6 sm:px-10 lg:px-6 xl:px-10 h-[68px] flex items-center justify-between gap-8 lg:gap-4 xl:gap-8">
 
         {/* Logo */}
         <Link to="/" className="flex items-center gap-3 flex-shrink-0 min-w-0">
           <AbivyaIcon size={34} />
           <div className="leading-[1.15]">
             <p className="text-orange-400 font-black text-[15px] tracking-[3px]">ABIVYA</p>
-            <p className="text-gray-300 font-semibold text-[10px] tracking-[6px]">GROUP</p>
+            <p className="text-white font-semibold text-[10px] tracking-[6px]">GROUP</p>
           </div>
-          <div className="w-px h-9 bg-white/15 mx-3 hidden sm:block" />
+          <div className="w-px h-9 bg-white/15 mx-3 lg:mx-0 xl:mx-3 hidden sm:block" />
           <NcIcon size={24} className="hidden sm:block" />
           <div className="leading-[1.15] hidden sm:block">
             <p className="text-white font-black text-[14px] tracking-wide">
               NIMZ <span className="text-orange-400">CITY</span>
             </p>
-            <p className="text-gray-500 text-[9px] tracking-widest">KOHIR, SANGAREDDY</p>
+            <p className="text-gray-300 text-[10px] font-medium tracking-wider">KOHIR, SANGAREDDY</p>
           </div>
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden xl:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-7">
           {NAV_LINKS.map(link => (
             <Link
               key={link.to}
               to={link.to}
-              className={`nav-link text-[13.5px] font-medium tracking-wide transition-all duration-200 whitespace-nowrap py-1
+              className={`nav-link text-sm xl:text-[15px] font-semibold transition-all duration-200 whitespace-nowrap py-1
                 ${isActive(link.to)
                   ? 'text-orange-400 active'
-                  : 'text-gray-300 hover:text-orange-400'}`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-
-        {/* Right side */}
-        <div className="hidden xl:flex items-center gap-3 flex-shrink-0">
-
-          <CallButton
-            className="btn-gold px-5 py-2 text-[11px] rounded-lg font-bold tracking-widest uppercase whitespace-nowrap" />
-        </div>
-
-        {/* Tablet nav */}
-        <div className="hidden lg:flex xl:hidden items-center gap-5 flex-1 justify-center">
-          {NAV_LINKS.map(link => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className={`nav-link text-[13px] font-medium tracking-wide transition-all duration-200 whitespace-nowrap py-1
-                ${isActive(link.to)
-                  ? 'text-orange-400 active'
-                  : 'text-gray-300 hover:text-orange-400'}`}
+                  : 'text-white hover:text-orange-400'}`}
             >
               {link.label}
             </Link>
           ))}
         </div>
         <CallButton
-          className="hidden lg:flex xl:hidden btn-gold px-5 py-2.5 text-[12px] rounded-lg font-bold tracking-widest uppercase whitespace-nowrap flex-shrink-0" />
+          className="hidden lg:flex btn-gold px-3 xl:px-5 py-2.5 text-[11px] rounded-lg font-bold uppercase whitespace-nowrap flex-shrink-0" />
 
         {/* Mobile: hamburger */}
         <div className="lg:hidden flex items-center gap-2 ml-auto">
@@ -139,8 +116,8 @@ export default function Navbar() {
                 key={link.to}
                 to={link.to}
                 onClick={() => setMenuOpen(false)}
-                className={`py-3 px-4 rounded-xl text-sm font-medium border-b border-white/5 last:border-0 transition-colors
-                  ${isActive(link.to) ? 'text-orange-400' : 'text-gray-300 hover:text-orange-400'}`}
+                className={`py-3 px-4 rounded-xl text-base font-semibold border-b border-white/5 last:border-0 transition-colors
+                  ${isActive(link.to) ? 'text-orange-400' : 'text-white hover:text-orange-400'}`}
               >
                 {link.label}
               </Link>

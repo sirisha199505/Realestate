@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { api } from '../api';
 import { STATUS, MAP_IMAGE, MAP_ASPECT, LAYOUT_INFO } from '../data/layoutData';
 import { loadPlots, savePlots } from '../data/plotStore';
+import { playPop } from '../utils/playPop';
 
 function StatusText({ status }) {
   const st = STATUS[status];
@@ -52,8 +53,9 @@ function PlotModal({ plot, onClose, onUpdate, isAdmin }) {
   const input = 'w-full h-10 bg-transparent border border-white/15 rounded px-3 text-white text-sm focus:border-orange-500 focus:outline-none placeholder:text-gray-500';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80" onClick={onClose}>
-      <div className="bg-[#0d0d1a] border border-white/10 rounded-lg w-full max-w-sm" onClick={e => e.stopPropagation()}>
+    <div className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-label={`Plot ${plot.seqNo}`}
+        className="modal-pop bg-[#0d0d1a] border border-white/10 rounded-lg w-full max-w-sm" onClick={e => e.stopPropagation()}>
         <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between">
           <p className="text-white font-semibold">Plot No. {plot.seqNo}</p>
           <button onClick={onClose} className="text-gray-400 hover:text-white"><X size={20} /></button>
@@ -129,6 +131,11 @@ export default function LayoutPlan() {
     return next;
   });
 
+  const openPlot = id => {
+    playPop();
+    setSelectedId(id);
+  };
+
   const selected = plots.find(p => p.id === selectedId);
   const count = s => plots.filter(p => p.status === s).length;
 
@@ -162,10 +169,10 @@ export default function LayoutPlan() {
               return (
                 <button
                   key={p.id}
-                  onClick={() => setSelectedId(p.id)}
+                  onClick={() => openPlot(p.id)}
                   title={`Plot ${p.seqNo} · ${p.sqYards} Sq.Yds · ${st.label}`}
                   aria-label={`Plot ${p.seqNo}, ${st.label}`}
-                  className="absolute rounded-full -translate-x-1/2 -translate-y-1/2 transition-transform hover:scale-125"
+                  className={`absolute rounded-full -translate-x-1/2 -translate-y-1/2 transition-transform hover:scale-125 ${p.id === selectedId ? 'plot-pop' : ''}`}
                   style={{
                     left: `${p.x}%`, top: `${p.y}%`, width: '2.4%', aspectRatio: '1',
                     background: st.fill + '55',

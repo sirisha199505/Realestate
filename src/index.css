@@ -290,32 +290,146 @@ input, textarea, select {
   width: 100%;
 }
 
-/* ── Hero animations ── */
-@keyframes heroZoom {
-  from { transform: scale(1.12); }
-  to   { transform: scale(1); }
+/* ── Hero ── */
+.hero-section {
+  --hero-ink: #0d0d1a;
+  --hero-haze: 250 246 236; /* warm morning ivory */
+  --photo-at: 56% 50%;
+  --camera-at: 84% 72%; /* zoom target: where the road disappears through the gate */
+  --sun-at: 0% 58%;
+  background-color: rgb(var(--hero-haze));
+  color: var(--hero-ink);
 }
-@keyframes heroDrift {
-  from { transform: scale(1) translate(0, 0); }
-  to   { transform: scale(1.08) translate(-2%, -1.5%); }
-}
-/* zoom in on load, then a slow, endless drift over the aerial view */
-.hero-bg {
-  animation: heroZoom 6s ease-out forwards, heroDrift 30s ease-in-out 6s infinite alternate;
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--photo-at);
+  transform-origin: var(--camera-at);
+  /* opening pull-back, then an endless slow glide in and out */
+  animation: heroOpen 5s cubic-bezier(.16,.8,.3,1) backwards, heroDrift 22s ease-in-out 5s infinite alternate;
   will-change: transform;
 }
 
-.hero-in {
-  opacity: 0;
-  animation: fadeInUp 0.9s cubic-bezier(.2,.7,.2,1) forwards;
+/* Morning sun: a warm glow that slowly breathes from the left horizon */
+.hero-media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--sun-at), rgb(255 205 120 / 0.75), rgb(255 220 160 / 0.25) 32%, transparent 60%);
+  animation: sunGlow 9s ease-in-out infinite alternate;
 }
 
+/* Soft light behind the text instead of a dark overlay */
+.hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(var(--hero-haze) / 0.6) 0%, rgb(var(--hero-haze) / 0.72) 62%, rgb(var(--hero-haze) / 0) 82%);
+}
+@media (min-width: 40rem) {
+  .hero-media::after {
+    background: linear-gradient(to bottom, rgb(var(--hero-haze) / 0.6) 0%, rgb(var(--hero-haze) / 0.5) 38%, rgb(var(--hero-haze) / 0) 58%);
+  }
+}
+@media (min-width: 64rem) {
+  .hero-media::after {
+    background: linear-gradient(to right,
+      rgb(var(--hero-haze) / 0.6) 0%,
+      rgb(var(--hero-haze) / 0.45) 28%,
+      rgb(var(--hero-haze) / 0.15) 45%,
+      rgb(var(--hero-haze) / 0) 58%);
+  }
+}
+
+/* Aerial plots photo: darker grass on the left, so brighter photo and stronger light */
+.hero-aerial {
+  --photo-at: 68% 30%;
+  --camera-at: 64% 34%;
+  --sun-at: 0% 0%;
+}
+.hero-aerial .hero-photo { filter: brightness(1.15) saturate(1.05); }
+.hero-aerial .hero-media::after {
+  background: linear-gradient(to bottom, rgb(var(--hero-haze) / 0.85) 0%, rgb(var(--hero-haze) / 0.72) 48%, rgb(var(--hero-haze) / 0) 72%);
+}
+@media (min-width: 64rem) {
+  .hero-aerial .hero-media::after {
+    background: linear-gradient(to right,
+      rgb(var(--hero-haze) / 0.92) 0%,
+      rgb(var(--hero-haze) / 0.8) 28%,
+      rgb(var(--hero-haze) / 0.4) 45%,
+      rgb(var(--hero-haze) / 0) 62%);
+  }
+}
+
+.btn-glass {
+  border: 1px solid rgb(13 13 26 / 0.18);
+  color: #0d0d1a;
+  background: rgb(255 255 255 / 0.75);
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+.btn-glass:hover {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgb(13 13 26 / 0.12);
+}
+
+/* Staggered reveal: each element sets --step */
+.hero-reveal, .hero-word > span, .hero-rule {
+  animation: 0.9s cubic-bezier(.2,.7,.2,1) calc(0.1s + var(--step) * 0.14s) both;
+}
+.hero-reveal { animation-name: fadeInUp; }
+.hero-word { display: inline-block; overflow: hidden; vertical-align: bottom; padding-block: 0.08em; }
+.hero-word > span { display: inline-block; animation-name: wordRise; }
+.hero-rule { transform-origin: left; animation-name: lineGrow; }
+
+@keyframes heroOpen {
+  from { transform: scale(1.16); }
+  to   { transform: scale(1); }
+}
+@keyframes heroDrift {
+  from { transform: scale(1); }
+  to   { transform: scale(1.14); }
+}
+@keyframes sunGlow {
+  from { opacity: 0.25; transform: translateX(-4%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes wordRise {
+  from { transform: translateY(115%); }
+  to   { transform: translateY(0); }
+}
 @keyframes lineGrow {
   from { transform: scaleX(0); }
   to   { transform: scaleX(1); }
 }
-.hero-line { transform: scaleX(0); animation: lineGrow 0.9s ease forwards; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-bg, .hero-in, .hero-line { animation: none; opacity: 1; transform: none; }
+  .hero-photo, .hero-media::before, .hero-reveal, .hero-word > span, .hero-rule { animation: none; }
+}
+
+/* ── Plot pop (layout plan) ── */
+.plot-pop { z-index: 1; animation: plotPop 0.45s ease-out; }
+.modal-backdrop { animation: fadeIn 0.25s ease-out both; }
+.modal-pop { animation: modalPop 0.4s cubic-bezier(.2,.9,.3,1.3) 0.08s both; }
+
+@keyframes plotPop {
+  40%  { scale: 2.1; }
+  70%  { scale: 0.9; }
+  100% { scale: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+}
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plot-pop, .modal-backdrop, .modal-pop { animation: none; }
 }

@@ -3,6 +3,19 @@ export const propertyInfo = {
   tagline: "DTCP Approved Residential Villa Plots Beside NIMZ",
   subTagline: '"NIMZ Advantage, Assured Growth"',
   company: "ABIVYA GROUP",
+  hero: {
+    summary: "DTCP approved villa plots in Kohir, Sangareddy — beside NIMZ.",
+    image: {
+      src: "/hero-gateway.webp",
+      alt: "Stone entrance gateway opening onto a tree-lined road in soft morning light",
+    },
+  },
+  projectHero: {
+    image: {
+      src: "/hero-layout.webp",
+      alt: "Aerial view of the residential plots, tree-lined roads and surrounding greenery at sunrise",
+    },
+  },
   badge1: "Spot Registration Available",
   badge2: "Bank Loan Available",
   approvalDetails: {

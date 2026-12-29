@@ -1,5 +1,6 @@
 import BrochureLink from '../components/BrochureLink';
 import CallButton from '../components/CallButton';
+import HeroSection from '../components/HeroSection';
 import { Link } from 'react-router-dom';
 import { propertyInfo, galleryImages } from '../data/propertyData';
 import { CheckCircle, Phone, ArrowRight, Star, Shield, TrendingUp, Download, Eye } from 'lucide-react';
@@ -25,45 +26,7 @@ export default function Home() {
   return (
     <div className="bg-[#0d0d1a] w-full">
 
-      {/* ══ HERO ══ */}
-      <section className="relative min-h-[calc(100vh-112px)] flex items-center justify-center overflow-hidden">
-        <div
-          className="hero-bg absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/hero-layout.webp')" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0d0d1a]/75 via-[#0d0d1a]/35 to-[#0d0d1a]" />
-
-        <div className="relative z-10 text-center px-6 max-w-3xl mx-auto py-16">
-          <p className="hero-in text-gray-300 text-xs sm:text-sm tracking-[6px] uppercase mb-6" style={{ animationDelay: '0.1s' }}>
-            Abivya Group presents
-          </p>
-
-          <h1
-            className="hero-in text-6xl sm:text-8xl font-black tracking-tight leading-none"
-            style={{ fontFamily: 'Playfair Display, serif', animationDelay: '0.3s' }}
-          >
-            <span className="text-white">NIMZ </span>
-            <span className="text-orange-400">CITY</span>
-          </h1>
-
-          <div className="hero-line w-24 h-0.5 bg-orange-500 mx-auto my-6" style={{ animationDelay: '0.7s' }} />
-
-          <p className="hero-in text-gray-200 text-base sm:text-lg" style={{ animationDelay: '0.8s' }}>
-            DTCP approved villa plots in Kohir, Sangareddy — beside NIMZ.
-          </p>
-
-          <div className="hero-in flex flex-col sm:flex-row items-center justify-center gap-3 mt-10" style={{ animationDelay: '1.05s' }}>
-            <CallButton className="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase w-full sm:w-auto" />
-            <Link to="/layout-plan" className="btn-outline-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase w-full sm:w-auto text-center">
-              View Layout Plan
-            </Link>
-          </div>
-
-          <div className="hero-in mt-5" style={{ animationDelay: '1.25s' }}>
-            <BrochureLink iconSize={14} className="text-gray-300 hover:text-white text-sm underline-offset-4 hover:underline" />
-          </div>
-        </div>
-      </section>
+      <HeroSection />
 
       {/* ══ APPROVALS STRIP (moved out of hero) ══ */}
       <section className="border-y border-white/10 bg-[#0a0a14] px-4 py-5">
