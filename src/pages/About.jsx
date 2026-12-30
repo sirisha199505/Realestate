@@ -1,12 +1,12 @@
 import BrochureLink from '../components/BrochureLink';
 import { Link } from 'react-router-dom';
-import { MapPin, Clock, Shield, FileCheck } from 'lucide-react';
+import { MapPin, Clock, Shield } from 'lucide-react';
 import CallButton from '../components/CallButton';
 import { propertyInfo } from '../data/propertyData';
 import { LAYOUT_INFO } from '../data/layoutData';
 
 export default function About() {
-  const { approvalDetails: ap, rera, contact, projectHighlights } = propertyInfo;
+  const { approvalDetails: ap, rera, contact } = propertyInfo;
 
   const facts = [
     ['Project',          'NIMZ City — residential villa plots'],
@@ -52,20 +52,11 @@ export default function About() {
             <ul className="space-y-3 text-sm text-gray-300">
               <li className="flex gap-3"><Shield size={16} className="text-orange-400 flex-shrink-0 mt-0.5" />
                 DTCP approved layout and registered with {rera.authority} ({rera.shortAuthority}).</li>
-              <li className="flex gap-3"><FileCheck size={16} className="text-orange-400 flex-shrink-0 mt-0.5" />
-                {propertyInfo.badge1} · {propertyInfo.badge2}.</li>
               <li className="flex gap-3"><MapPin size={16} className="text-orange-400 flex-shrink-0 mt-0.5" />
                 Beside NIMZ, very close to the Mumbai Highway (NH 65) and 2 minutes from Kohir X Roads.</li>
             </ul>
 
-            <h3 className="text-gray-400 text-sm font-semibold mt-8 mb-3">Amenities</h3>
-            <div className="flex flex-wrap gap-2">
-              {projectHighlights.map(h => (
-                <span key={h.title} className="text-xs text-gray-300 border border-white/10 rounded-full px-3 py-1">
-                  {h.title}
-                </span>
-              ))}
-            </div>
+            <Link to="/projects" className="inline-block text-orange-400 text-sm hover:underline mt-6">See all amenities →</Link>
           </div>
         </div>
 

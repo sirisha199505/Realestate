@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 import { propertyInfo } from '../data/propertyData';
+import { NAV_LINKS } from '../data/navLinks';
 
 export default function Footer() {
-  const { contact, approvalDetails } = propertyInfo;
+  const { contact, approvalDetails, rera } = propertyInfo;
 
   return (
     <footer className="bg-[#07070f] border-t border-orange-500/20">
@@ -24,7 +25,7 @@ export default function Footer() {
           </div>
           <div className="flex items-center gap-2">
             <span className="bg-green-600 text-white text-xs font-bold px-2 py-1 rounded">RERA</span>
-            <span className="text-green-400 text-xs font-semibold">P01100010688</span>
+            <span className="text-green-400 text-xs font-semibold">{rera.registrationNo}</span>
           </div>
         </div>
 
@@ -32,15 +33,7 @@ export default function Footer() {
         <div>
           <h4 className="text-white font-semibold mb-4 text-sm tracking-wider uppercase">Quick Links</h4>
           <ul className="space-y-2">
-            {[
-              { to: '/', label: 'Home' },
-              { to: '/projects', label: 'projects' },
-              { to: '/layout-plan', label: 'Layout Plan' },
-              { to: '/gallery', label: 'Gallery' },
-              { to: '/location', label: 'Location' },
-              { to: '/about', label: 'About Us' },
-              { to: '/client-login', label: 'My Inquiries' },
-            ].map(link => (
+            {NAV_LINKS.map(link => (
               <li key={link.to}>
                 <Link to={link.to} className="text-gray-400 hover:text-orange-400 text-sm transition-colors flex items-center gap-2">
                   <span className="text-orange-500">›</span>
@@ -58,10 +51,6 @@ export default function Footer() {
             <li className="flex items-start gap-2">
               <span className="text-orange-500 mt-0.5">›</span>
               <span>DTCP Approved Residential Villa Plots</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-green-500 mt-0.5">›</span>
-              <span className="text-green-400">RERA Regd. No. P01100010688</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-orange-500 mt-0.5">›</span>

@@ -4,6 +4,7 @@ import CallButton from '../components/CallButton';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../api';
 import { STATUS, MAP_IMAGE, MAP_ASPECT, LAYOUT_INFO } from '../data/layoutData';
+import { propertyInfo } from '../data/propertyData';
 import { loadPlots, savePlots } from '../data/plotStore';
 import { playPop } from '../utils/playPop';
 
@@ -19,28 +20,30 @@ function StatusText({ status }) {
 
 // ── Popup shown when a plot is clicked ─────────────────────────────────────
 function PlotModal({ plot, onClose, onUpdate, isAdmin }) {
-  const { clientUser } = useAuth();
-  const [form, setForm]       = useState({ name: clientUser?.name || '', phone: clientUser?.phone || '' });
+  const [form, setForm]       = useState({ name: '', phone: '' });
   const [sent, setSent]       = useState(false);
   const [loading, setLoading] = useState(false);
+  const [failed, setFailed]   = useState(false);
   const canEnquire = plot.status === 'available' || plot.status === 'booked';
 
   const handleSubmit = async e => {
     e.preventDefault();
     setLoading(true);
+    setFailed(false);
     try {
       await api.submitEnquiry({
         ...form,
-        email: clientUser?.email || '',
         plotSize: `${plot.sqYards} Sq Yds`,
         source: 'layout_plan',
         message: `Interested in Plot ${plot.seqNo} (${plot.sqYards} Sq Yds)`,
       });
+      setSent(true);
     } catch (err) {
       console.error('Enquiry error:', err.message);
+      setFailed(true);
+    } finally {
+      setLoading(false);
     }
-    setSent(true);
-    setLoading(false);
   };
 
   useEffect(() => {
@@ -107,6 +110,11 @@ function PlotModal({ plot, onClose, onUpdate, isAdmin }) {
                 className="w-full h-10 rounded bg-orange-500 hover:bg-orange-600 text-white font-semibold disabled:opacity-50">
                 {loading ? 'Sending…' : plot.status === 'booked' ? 'Join waitlist' : 'Enquire'}
               </button>
+              {failed && (
+                <p role="alert" className="text-red-400 text-xs text-center">
+                  Your enquiry was not sent. Please try again, or call us below.
+                </p>
+              )}
             </form>
           ))}
 
@@ -122,6 +130,7 @@ function PlotModal({ plot, onClose, onUpdate, isAdmin }) {
 // ── Page ───────────────────────────────────────────────────────────────────
 export default function LayoutPlan() {
   const { adminUser } = useAuth();
+  const { approvalDetails, rera } = propertyInfo;
   const [plots, setPlots]           = useState(loadPlots);
   const [selectedId, setSelectedId] = useState(null);
 
@@ -145,7 +154,7 @@ export default function LayoutPlan() {
 
         <h1 className="text-2xl sm:text-3xl font-bold text-white">Layout Plan</h1>
         <p className="text-gray-400 text-sm mt-1">
-          DTCP approved · LP No. 102/2025/H · RERA P01100010688
+          DTCP approved · {approvalDetails.lpNo} · RERA {rera.registrationNo}
         </p>
 
         {/* Legend */}

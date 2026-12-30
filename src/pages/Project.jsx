@@ -1,28 +1,13 @@
 import BrochureLink from '../components/BrochureLink';
 import CallButton from '../components/CallButton';
 import { HeroFrame, HeroTitle, Reveal } from '../components/HeroParts';
+import SectionTitle from '../components/SectionTitle';
 import { Link } from 'react-router-dom';
 import { propertyInfo } from '../data/propertyData';
-import { MapPin, ArrowRight, Shield, Download, Clock, FileCheck, Home, Layers } from 'lucide-react';
-
-function SectionTitle({ kicker, title, highlight, sub }) {
-  return (
-    <div className="text-center mb-12 sm:mb-16">
-      <p className="text-orange-400 text-xs tracking-[4px] uppercase font-bold mb-4">{kicker}</p>
-      <h2
-        className="text-3xl sm:text-4xl font-black text-white mb-4 leading-tight"
-        style={{ fontFamily: 'Playfair Display, serif' }}
-      >
-        {title} <span className="text-orange-400">{highlight}</span>
-      </h2>
-      {sub && <p className="text-gray-400 text-sm max-w-xl mx-auto mb-2">{sub}</p>}
-      <div className="mx-auto mt-4 w-20 h-[3px] rounded bg-gradient-to-r from-orange-400 to-orange-600" />
-    </div>
-  );
-}
+import { MapPin, Shield, FileCheck, Home, Layers } from 'lucide-react';
 
 export default function Project() {
-  const { approvalDetails, projectHighlights, rera, locationAdvantages, tagline, location, projectHero } = propertyInfo;
+  const { approvalDetails, projectHighlights, rera, tagline, location, roads, projectHero } = propertyInfo;
 
   const plotTypes = [
     { size: '100 Sq Yds', dim: '25×36 ft', type: 'Standard',  highlight: false },
@@ -46,36 +31,10 @@ export default function Project() {
         <Reveal step={4} className="text-base sm:text-lg font-medium leading-relaxed max-w-md">
           {tagline}
         </Reveal>
-        <Reveal step={5} className="mt-4 space-y-2 text-sm font-semibold">
-          <p className="text-green-800">RERA Regd. No. {rera.registrationNo}</p>
-          <p className="flex items-center gap-2">
-            <MapPin size={14} className="text-orange-600" /> {location}
-          </p>
+        <Reveal step={5} className="flex items-center gap-2 mt-4 text-sm font-semibold">
+          <MapPin size={14} className="text-orange-600" /> {location}
         </Reveal>
       </HeroFrame>
-
-      {/* ── Legal Info Strip ── */}
-      <section className="bg-[#1a1a3e] py-4 px-4 sm:px-8 lg:px-12 border-b border-orange-500/10">
-        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-sm">
-          <div className="flex items-center gap-2">
-            <Shield size={13} className="text-orange-400" />
-            <span className="text-gray-300"><span className="text-orange-400 font-bold">LP No.:</span> 102/2025/H</span>
-          </div>
-          <span className="text-gray-700 hidden sm:block">|</span>
-          <span className="text-gray-300"><span className="text-orange-400 font-bold">Sy.No.:</span> {approvalDetails.syNo}</span>
-          <span className="text-gray-700 hidden sm:block">|</span>
-          <span className="text-gray-300"><span className="text-orange-400 font-bold">Village:</span> {approvalDetails.village}</span>
-          <span className="text-gray-700 hidden sm:block">|</span>
-          <a
-            href={rera.website}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-green-300 hover:text-green-200 transition-colors"
-          >
-            <span className="font-bold text-green-400">RERA Regd. No:</span> {rera.registrationNo}
-          </a>
-        </div>
-      </section>
 
       {/* ── Main Content ── */}
       <div className="px-4 sm:px-8 lg:px-12 py-16 sm:py-24">
@@ -137,12 +96,12 @@ export default function Project() {
                 { label: 'Project',     value: 'NIMZ CITY' },
                 { label: 'Location',    value: 'Kohir, Sangareddy District' },
                 { label: 'Layout Type', value: 'DTCP Approved Residential Villa Plots' },
-                { label: 'LP Number',   value: 'LP No. 102/2025/H' },
-                { label: 'Survey No.',  value: 'Sy.No. 65/P' },
+                { label: 'LP Number',   value: approvalDetails.lpNo },
+                { label: 'Survey No.',  value: approvalDetails.syNo },
                 { label: 'Village',     value: 'Venkatapur Grampanchayat' },
                 { label: 'Mandal',      value: 'Kohir Mandal' },
                 { label: 'District',    value: 'Sangareddy District' },
-                { label: 'Road Width',  value: '40 Feet & 33 Feet CC Roads' },
+                { label: 'Road Width',  value: roads },
               ].map((row, i, arr) => (
                 <div
                   key={row.label}
@@ -152,14 +111,6 @@ export default function Project() {
                   <span className="text-orange-400 font-semibold text-xs leading-snug">{row.value}</span>
                 </div>
               ))}
-            </div>
-
-            {/* Badges */}
-            <div className="flex flex-wrap gap-2">
-              <span className="bg-orange-500/20 border border-orange-500/40 text-orange-300 text-xs font-bold px-3 py-2 rounded-full">✅ Spot Registration</span>
-              <span className="bg-teal-600/20 border border-teal-500/40 text-teal-300 text-xs font-bold px-3 py-2 rounded-full">🏦 Bank Loan Available</span>
-              <span className="bg-blue-600/20 border border-blue-500/40 text-blue-300 text-xs font-bold px-3 py-2 rounded-full">📋 DTCP Approved</span>
-              <span className="bg-green-600/10 border border-green-500/30 text-green-400 text-xs font-semibold px-3 py-2 rounded-full">RERA Regd. No. P01100010688</span>
             </div>
 
             {/* CTA Buttons */}
@@ -217,35 +168,6 @@ export default function Project() {
           ))}
         </div>
 
-        {/* ══ LOCATION ADVANTAGES ══ */}
-        <SectionTitle
-          kicker="Prime Location"
-          title="Location"
-          highlight="Advantages"
-          sub="Strategically located near key landmarks, highways, and institutions"
-        />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-20 sm:mb-24">
-          {locationAdvantages.map((item, i) => (
-            <div
-              key={i}
-              className="bg-[#0a0a14] border border-orange-500/20 rounded-xl px-5 py-4 flex items-center gap-4
-                         hover:border-orange-500/50 hover:bg-[#111827] hover:shadow-lg hover:shadow-orange-500/5
-                         hover:-translate-y-0.5 transition-all duration-200 group"
-            >
-              <div className="flex-shrink-0 flex items-center justify-center bg-orange-500/10 border border-orange-500/25 rounded-lg w-16 h-12 text-center">
-                <div>
-                  <Clock size={11} className="text-orange-400 mx-auto mb-0.5" />
-                  <p className="text-orange-400 text-[10px] font-black leading-none">{item.time}</p>
-                </div>
-              </div>
-              <p className="text-gray-300 text-sm font-medium group-hover:text-orange-400 transition-colors leading-snug">
-                {item.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-
         {/* ══ PROJECT HIGHLIGHTS ══ */}
         <SectionTitle
           kicker="Why Choose Us"
@@ -275,13 +197,11 @@ export default function Project() {
       <section className="bg-orange-500 py-14 sm:py-18 px-4 sm:px-8 lg:px-12 text-center">
         <p className="text-orange-100 text-xs tracking-[4px] uppercase font-bold mb-4">Limited Plots Available</p>
         <h2
-          className="text-3xl sm:text-4xl font-black text-white mb-4"
+          className="text-3xl sm:text-4xl font-black text-white mb-10"
           style={{ fontFamily: 'Playfair Display, serif' }}
         >
           Ready to Invest in NIMZ CITY?
         </h2>
-        <p className="text-orange-100 mb-2 text-sm">Spot Registration Available · Bank Loan Available · DTCP Approved</p>
-        <p className="text-green-200 mb-10 text-xs font-semibold">RERA Regd. No. P01100010688</p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <CallButton
             className="inline-flex items-center gap-2 bg-white text-orange-600 font-black px-10 py-3.5 rounded-xl text-sm tracking-wider uppercase hover:bg-orange-50 transition-colors shadow-lg w-full sm:w-auto justify-center" />

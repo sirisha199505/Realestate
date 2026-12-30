@@ -4,17 +4,7 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { propertyInfo } from '../data/propertyData';
-
-
-
-const NAV_LINKS = [
-  { to: '/',            label: 'Home' },
-  { to: '/projects',    label: 'Project' },
-  { to: '/layout-plan', label: 'Layout Plan' },
-  { to: '/gallery',     label: 'Gallery' },
-  { to: '/location',    label: 'Location' },
-  { to: '/about',       label: 'About' },
-];
+import { NAV_LINKS } from '../data/navLinks';
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);

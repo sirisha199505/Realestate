@@ -1,27 +1,13 @@
 import BrochureLink from '../components/BrochureLink';
 import CallButton from '../components/CallButton';
 import HeroSection from '../components/HeroSection';
+import SectionTitle from '../components/SectionTitle';
 import { Link } from 'react-router-dom';
 import { propertyInfo, galleryImages } from '../data/propertyData';
-import { CheckCircle, Phone, ArrowRight, Star, Shield, TrendingUp, Download, Eye } from 'lucide-react';
-
-function SectionHeader({ kicker, title, highlight }) {
-  return (
-    <div className="text-center mb-12 sm:mb-14">
-      <p className="text-orange-400 text-xs tracking-[5px] uppercase font-bold mb-3">{kicker}</p>
-      <h2
-        className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight"
-        style={{ fontFamily: 'Playfair Display, serif' }}
-      >
-        {title} <span className="text-orange-400">{highlight}</span>
-      </h2>
-      <div className="mx-auto mt-4 w-20 h-[3px] rounded bg-gradient-to-r from-orange-400 to-orange-600" />
-    </div>
-  );
-}
+import { CheckCircle, ArrowRight, Star, Shield, TrendingUp, Eye } from 'lucide-react';
 
 export default function Home() {
-  const { projectHighlights, locationAdvantages, approvalDetails, rera } = propertyInfo;
+  const { locationAdvantages, approvalDetails, rera } = propertyInfo;
 
   return (
     <div className="bg-[#0d0d1a] w-full">
@@ -74,9 +60,6 @@ export default function Home() {
               <span className="text-white">ABIVYA GROUP</span><br />
               <span className="text-orange-400">DTCP Approved Layout</span>
             </h2>
-            <p className="text-green-400 text-xs font-semibold mb-2">
-              RERA Regd. No. P01100010688
-            </p>
             <p className="text-gray-400 leading-relaxed mb-4 text-sm sm:text-[15px]">
               NIMZ CITY is a premium DTCP approved residential villa plots project by Abivya Group, strategically located
               beside the National Investment and Manufacturing Zone (NIMZ) at Kohir, Sangareddy District, Telangana.
@@ -85,21 +68,6 @@ export default function Home() {
               Plan in <strong className="text-orange-400">Sy.No. 65/P of Venkatapur Grampanchayat, Kohir Mandal, Sangareddy District</strong> —
               legally approved plots with excellent connectivity to Mumbai Highway (NH 65).
             </p>
-            <div className="space-y-3 mb-9">
-              {[
-                'DTCP Approved — LP No. 102/2025/H',
-                'RERA Regd. No. P01100010688',
-                'Spot Registration Available',
-                'Bank Loan Facility Available',
-                'Vaasthu Compliant Plots',
-                "40' & 33' CC Roads Throughout",
-              ].map(item => (
-                <div key={item} className="flex items-center gap-3 bg-white/[0.03] border border-white/5 rounded-lg px-4 py-2.5 hover:border-orange-500/20 transition-colors">
-                  <CheckCircle size={16} className="text-orange-400 flex-shrink-0" />
-                  <span className="text-gray-200 text-sm font-medium">{item}</span>
-                </div>
-              ))}
-            </div>
             <Link to="/projects" className="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase inline-flex items-center gap-2 shadow-lg shadow-orange-500/25">
               Explore Layout <ArrowRight size={15} />
             </Link>
@@ -113,51 +81,19 @@ export default function Home() {
                 className="w-full h-56 sm:h-72 md:h-[400px] object-cover"
               />
             </div>
-            <div className="grid grid-cols-2 gap-4 mt-4">
-              <div className="bg-[#0a0a14] border border-orange-500/20 rounded-xl px-4 py-4 text-center hover:border-orange-500/50 transition-colors">
-                <p className="text-orange-400 text-[10px] font-bold tracking-wider mb-1.5 uppercase">Approved By</p>
-                <p className="text-white font-black text-lg">DTCP</p>
-                <p className="text-gray-500 text-xs mt-0.5">{approvalDetails.lpNo}</p>
-              </div>
-              <div className="bg-orange-500/10 border border-orange-500/30 rounded-xl px-4 py-4 text-center hover:border-orange-500/60 transition-colors">
-                <p className="text-orange-400 text-[10px] font-bold tracking-wider mb-1.5 uppercase">Beside</p>
-                <p className="text-white font-black text-lg">NIMZ</p>
-                <p className="text-gray-400 text-xs mt-0.5">National Mfg. Zone</p>
-              </div>
-            </div>
           </div>
-        </div>
-      </section>
-
-      {/* ══ PROJECT HIGHLIGHTS ══ */}
-      <section className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12 bg-[#070710]">
-        <SectionHeader kicker="What We Offer" title="Project" highlight="Highlights" />
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-          {projectHighlights.map((item, i) => (
-            <div
-              key={i}
-              className="bg-[#0d0d1a] border border-orange-500/15 rounded-2xl p-5 sm:p-7 text-center
-                         hover:border-orange-500/50 hover:shadow-xl hover:shadow-orange-500/10 hover:-translate-y-1
-                         transition-all duration-300 cursor-default group"
-            >
-              <div className="text-3xl sm:text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">{item.icon}</div>
-              <p className="text-gray-300 text-xs sm:text-sm font-semibold leading-snug group-hover:text-orange-400 transition-colors duration-300">
-                {item.title}
-              </p>
-            </div>
-          ))}
         </div>
       </section>
 
       {/* ══ WHY NIMZ CITY ══ */}
       <section className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12">
-        <SectionHeader kicker="Why NIMZ CITY" title="Smart Investment," highlight="Assured Growth" />
+        <SectionTitle kicker="Why NIMZ CITY" title="Smart Investment," highlight="Assured Growth" />
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-7">
           {[
             {
               icon: <Shield size={34} className="text-orange-400" />,
               title: "100% Legal & Secure",
-              desc: "DTCP approved layout with clear title, LP No. 102/2025/H. No disputes, no hidden charges.",
+              desc: "DTCP approved layout with clear title. No disputes, no hidden charges.",
             },
             {
               icon: <TrendingUp size={34} className="text-orange-400" />,
@@ -191,87 +127,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ══ LOCATION ADVANTAGES ══ */}
+      {/* ══ LOCATION (short — full list and map are on the Location page) ══ */}
       <section className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12 bg-[#070710]">
-        <SectionHeader kicker="Connectivity" title="Location" highlight="Advantages" />
-
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
-
-          {/* LEFT — Map */}
-          <div>
-            <h3 className="text-xl font-bold text-white mb-5" style={{ fontFamily: 'Playfair Display, serif' }}>
-              <span className="text-orange-400">Location</span> Map
-            </h3>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-5">
-              {[
-                { img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&q=80', label: 'NIMZ Zone' },
-                { img: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&q=80', label: 'Mumbai Highway NH65' },
-                { img: 'https://images.unsplash.com/photo-1562774053-701939374585?w=400&q=80', label: 'Woxsen University' },
-                { img: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=400&q=80', label: 'IIT Kandi' },
-              ].map(img => (
-                <div key={img.label} className="gallery-item relative rounded-xl overflow-hidden h-36 sm:h-44 group">
-                  <img src={img.img} alt={img.label} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  <p className="absolute bottom-0 left-0 right-0 text-white text-xs font-bold p-2.5">{img.label}</p>
-                </div>
-              ))}
+        <SectionTitle kicker="Connectivity" title="Location" highlight="Advantages" />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          {locationAdvantages.slice(0, 4).map(item => (
+            <div key={item.desc} className="bg-[#0d0d1a] border border-orange-500/15 rounded-2xl p-6 text-center">
+              <p className="text-orange-400 text-lg font-black mb-1">{item.time}</p>
+              <p className="text-gray-300 text-sm font-medium leading-snug">{item.desc}</p>
             </div>
-            <div className="bg-[#12203a] rounded-xl border border-orange-500/20 p-5 mb-5">
-              <div className="bg-gray-700/70 rounded-lg py-2 px-4 text-center mb-4">
-                <span className="text-yellow-300 text-xs font-bold tracking-wider">← NH 65 — MUMBAI HIGHWAY →</span>
-              </div>
-              <div className="grid grid-cols-3 gap-3">
-                {[
-                  { label: '📍 NIMZ CITY',    color: 'bg-orange-500/30 border-orange-400/60', text: 'text-orange-300' },
-                  { label: '🏭 NIMZ Zone',     color: 'bg-blue-600/20 border-blue-400/40',    text: 'text-blue-300' },
-                  { label: '🔀 Kohir X Roads', color: 'bg-green-600/20 border-green-400/40',  text: 'text-green-300' },
-                  { label: '🎓 Woxsen Univ',   color: 'bg-purple-600/20 border-purple-400/40',text: 'text-purple-300' },
-                  { label: '🏛️ IIT Kandi',    color: 'bg-red-600/20 border-red-400/40',      text: 'text-red-300' },
-                  { label: '🏙️ Sangareddy',   color: 'bg-teal-600/20 border-teal-400/40',    text: 'text-teal-300' },
-                ].map(item => (
-                  <div key={item.label} className={`${item.color} border rounded-xl p-2.5 text-center`}>
-                    <p className={`text-xs font-bold ${item.text} leading-tight`}>{item.label}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <Link
-              to="/location"
-              className="btn-outline-gold w-full text-center py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase block hover:shadow-lg hover:shadow-orange-500/15 transition-all"
-            >
-              View Full Location Map →
-            </Link>
-          </div>
-
-          {/* RIGHT — Distance */}
-          <div>
-            <h3 className="text-xl font-bold text-white mb-5" style={{ fontFamily: 'Playfair Display, serif' }}>
-              <span className="text-orange-400">Distance</span> From Site
-            </h3>
-            <div className="space-y-3">
-              {locationAdvantages.map((item, i) => (
-                <div
-                  key={i}
-                  className="flex items-center gap-4 bg-[#0d0d1a] border border-orange-500/10
-                             hover:border-orange-500/40 hover:bg-[#111827] hover:shadow-lg hover:shadow-orange-500/5
-                             rounded-xl p-4 transition-all duration-200 group cursor-default"
-                >
-                  <span className="bg-orange-500 text-white text-xs font-black px-3 py-2 rounded-lg min-w-[76px] text-center flex-shrink-0 shadow-md shadow-orange-500/30">
-                    {item.time}
-                  </span>
-                  <span className="text-gray-300 text-sm font-medium group-hover:text-white transition-colors">
-                    {item.desc}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
+          ))}
+        </div>
+        <div className="text-center">
+          <Link to="/location" className="btn-outline-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wider uppercase inline-block">
+            View Map &amp; All Distances
+          </Link>
         </div>
       </section>
 
       {/* ══ GALLERY PREVIEW ══ */}
       <section className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12">
-        <SectionHeader kicker="Visual Tour" title="Project" highlight="Gallery" />
+        <SectionTitle kicker="Visual Tour" title="Project" highlight="Gallery" />
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 mb-10">
           {galleryImages.slice(0, 6).map((img, i) => (
             <Link
@@ -320,7 +196,6 @@ export default function Home() {
           >
             Book Your Dream Plot Today
           </h2>
-          <p className="text-gray-300 mb-1 text-base font-medium">Spot Registration & Bank Loan Available</p>
           <p className="text-orange-300 italic mb-10 text-base">— "NIMZ Advantage, Assured Growth" —</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <CallButton
