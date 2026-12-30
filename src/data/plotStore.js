@@ -1,24 +1,81 @@
+import { useCallback, useEffect, useState } from 'react';
+import { api } from '../api';
 import { allPlots, PLOTS_VERSION } from './layoutData';
 
-// Plot statuses are kept in localStorage (admin edits them).
+// Plot statuses live on the server, so every admin and visitor sees the same thing.
 // Sizes and map positions always come from the DTCP data in layoutData.js.
-export function loadPlots() {
-  try {
-    const ver   = parseInt(localStorage.getItem('abivya_plots_ver') || '0');
-    const saved = localStorage.getItem('abivya_plots');
-    if (saved && ver === PLOTS_VERSION) {
-      const byId = Object.fromEntries(JSON.parse(saved).map(p => [p.id, p]));
-      return allPlots.map(p => byId[p.id]
-        ? { ...p, status: byId[p.id].status, bookedBy: byId[p.id].bookedBy ?? null }
-        : p);
-    }
-    localStorage.setItem('abivya_plots_ver', String(PLOTS_VERSION));
-    localStorage.removeItem('abivya_plots');
-  } catch { /* ignore */ }
-  return allPlots;
+
+const CACHE_KEY = 'abivya_plots_server'; // last server answer, shown while a fresh one loads
+const OLD_KEY   = 'abivya_plots';        // statuses saved only in this browser by the old version
+
+const withStatuses = rows => {
+  const byNo = Object.fromEntries(rows.map(r => [r.plot_no, r.status]));
+  return allPlots.map(p => byNo[p.seqNo] ? { ...p, status: byNo[p.seqNo] } : p);
+};
+
+function readCache() {
+  try { return withStatuses(JSON.parse(localStorage.getItem(CACHE_KEY)) || []); }
+  catch { return allPlots; }
 }
 
-export function savePlots(plots) {
-  localStorage.setItem('abivya_plots', JSON.stringify(plots.map(({ id, status, bookedBy }) => ({ id, status, bookedBy }))));
-  localStorage.setItem('abivya_plots_ver', String(PLOTS_VERSION));
+// Statuses the old version saved in this browser and never sent to the server
+function readOldStatuses() {
+  try {
+    if (Number(localStorage.getItem('abivya_plots_ver')) !== PLOTS_VERSION) return [];
+    const saved = Object.fromEntries((JSON.parse(localStorage.getItem(OLD_KEY)) || []).map(p => [p.id, p.status]));
+    return allPlots
+      .filter(p => saved[p.id] && saved[p.id] !== p.status)
+      .map(p => ({ plot_no: p.seqNo, status: saved[p.id] }));
+  } catch { return []; }
+}
+
+export function usePlots(adminToken) {
+  const [plots, setPlots]             = useState(readCache);
+  const [loaded, setLoaded]           = useState(false);
+  const [error, setError]             = useState('');
+  const [saving, setSaving]           = useState(false);
+  const [oldStatuses, setOldStatuses] = useState(readOldStatuses);
+
+  const accept = useCallback(res => {
+    // An API without the plots route answers with something that is not a list
+    if (!Array.isArray(res.data)) throw new Error('The server did not return plot statuses.');
+    setPlots(withStatuses(res.data));
+    setLoaded(true);
+    setError('');
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(res.data)); } catch { /* cache only */ }
+  }, []);
+
+  const refresh = useCallback(
+    () => api.getPlots().then(accept).catch(err => setError(err.message || 'Could not load plot statuses.')),
+    [accept],
+  );
+
+  useEffect(() => { refresh(); }, [refresh]);
+
+  // Returns true once the server has saved the change
+  const save = async changes => {
+    setSaving(true);
+    try {
+      accept(await api.updatePlots(changes, adminToken));
+      return true;
+    } catch (err) {
+      setError(`Not saved: ${err.message}`);
+      return false;
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const setStatus = (plotNo, status) => save([{ plot_no: plotNo, status }]);
+
+  const dropOldStatuses = () => {
+    localStorage.removeItem(OLD_KEY);
+    setOldStatuses([]);
+  };
+
+  const uploadOldStatuses = async () => {
+    if (await save(oldStatuses)) dropOldStatuses();
+  };
+
+  return { plots, loaded, error, saving, refresh, setStatus, oldStatuses, uploadOldStatuses, dropOldStatuses };
 }

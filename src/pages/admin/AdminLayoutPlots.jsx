@@ -1,17 +1,10 @@
 import { useState } from 'react';
 import { STATUS } from '../../data/layoutData';
-import { loadPlots, savePlots } from '../../data/plotStore';
 
 // Admin: set each plot's status. Plot numbers and sizes come from the DTCP layout.
-export default function AdminLayoutPlots() {
-  const [plots, setPlots]   = useState(loadPlots);
+export default function AdminLayoutPlots({ store }) {
+  const { plots, loaded, error, saving, refresh, setStatus, oldStatuses, uploadOldStatuses, dropOldStatuses } = store;
   const [search, setSearch] = useState('');
-
-  const setStatus = (id, status) => setPlots(prev => {
-    const next = prev.map(p => p.id === id ? { ...p, status } : p);
-    savePlots(next);
-    return next;
-  });
 
   const visible = plots.filter(p => !search || String(p.seqNo) === search.trim() || p.status.includes(search.trim().toLowerCase()));
 
@@ -34,6 +27,33 @@ export default function AdminLayoutPlots() {
         </div>
       </div>
 
+      {error && (
+        <div role="alert" className="mb-5 px-4 py-3 rounded-xl border border-red-500/30 bg-red-500/10 text-red-400 text-sm flex items-center gap-4">
+          <span className="flex-1">{error}</span>
+          <button onClick={refresh} className="font-bold hover:underline">Reload</button>
+        </div>
+      )}
+      {!loaded && !error && <p className="text-gray-400 text-sm mb-5">Loading plot statuses…</p>}
+
+      {loaded && oldStatuses.length > 0 && (
+        <div className="mb-5 px-4 py-3 rounded-xl border border-orange-500/30 bg-orange-500/10 text-sm">
+          <p className="text-orange-400 font-bold">{oldStatuses.length} plot statuses are saved only in this browser</p>
+          <p className="text-gray-400 text-xs mt-1">
+            {oldStatuses.map(o => `Plot ${o.plot_no}: ${STATUS[o.status]?.label ?? o.status}`).join(' · ')}
+          </p>
+          <div className="flex gap-4 mt-3 text-xs font-bold">
+            <button disabled={saving} onClick={uploadOldStatuses}
+              className="px-4 py-2 rounded-lg bg-orange-500 text-white disabled:opacity-50">
+              {saving ? 'Saving…' : 'Save to server'}
+            </button>
+            <button disabled={saving} className="text-gray-400 hover:underline"
+              onClick={() => window.confirm('Discard the statuses saved in this browser?') && dropOldStatuses()}>
+              Discard
+            </button>
+          </div>
+        </div>
+      )}
+
       <input
         placeholder="Plot no or status…"
         value={search}
@@ -51,7 +71,7 @@ export default function AdminLayoutPlots() {
                 <p className="text-white font-bold text-sm">Plot {plot.seqNo}</p>
                 <p className="text-gray-500 text-xs">{plot.sqYards} Sq.Yds</p>
               </div>
-              <select value={plot.status} onChange={e => setStatus(plot.id, e.target.value)}
+              <select value={plot.status} disabled={!loaded || saving} onChange={e => setStatus(plot.seqNo, e.target.value)}
                 className="h-9 bg-[#0d0d1a] border border-white/10 rounded-lg px-2 text-sm focus:border-orange-500 focus:outline-none"
                 style={{ color: st.fill }}>
                 {Object.entries(STATUS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}

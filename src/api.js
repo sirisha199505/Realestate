@@ -35,6 +35,7 @@ async function req(method, path, body, token, attempt = 1) {
         : 'Request failed';
     throw new Error(msg);
   }
+  if (res.status === 401 && token) throw new Error('Your login has expired. Please log out and log in again.');
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return json;
 }
@@ -100,6 +101,11 @@ export const api = {
     });
   },
 
+  // ── Public: live plot statuses ──────────────────────────────────────
+  getPlots() {
+    return req('GET', '/plots');
+  },
+
   // ── Client: fetch own enquiries ─────────────────────────────────────
   getMyOrders(token) {
     return req('GET', '/me/orders', undefined, token);
@@ -107,13 +113,17 @@ export const api = {
 
   // ── Admin ────────────────────────────────────────────────────────────
   getOrders(token) {
-    return req('GET', '/admin/orders', undefined, token);
+    return req('GET', '/admin/orders?page_size=1000', undefined, token);
   },
   updateOrderStatus(id, leadStatus, token) {
     const status = LEAD_TO_ORDER[leadStatus] ?? leadStatus;
     return req('PUT', `/admin/orders/${id}`, { status }, token);
   },
   getCustomers(token) {
-    return req('GET', '/admin/customers', undefined, token);
+    return req('GET', '/admin/customers?page_size=1000', undefined, token);
+  },
+  // changes: [{ plot_no, status }]
+  updatePlots(changes, token) {
+    return req('PUT', '/admin/plots', { plots: changes }, token);
   },
 };

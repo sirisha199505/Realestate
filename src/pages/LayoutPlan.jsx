@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { api } from '../api';
 import { STATUS, MAP_IMAGE, MAP_ASPECT, LAYOUT_INFO } from '../data/layoutData';
 import { propertyInfo } from '../data/propertyData';
-import { loadPlots, savePlots } from '../data/plotStore';
+import { usePlots } from '../data/plotStore';
 import { playPop } from '../utils/playPop';
 
 function StatusText({ status }) {
@@ -19,7 +19,7 @@ function StatusText({ status }) {
 }
 
 // ── Popup shown when a plot is clicked ─────────────────────────────────────
-function PlotModal({ plot, onClose, onUpdate, isAdmin }) {
+function PlotModal({ plot, onClose, onUpdate, isAdmin, busy, error }) {
   const [form, setForm]       = useState({ name: '', phone: '' });
   const [sent, setSent]       = useState(false);
   const [loading, setLoading] = useState(false);
@@ -77,7 +77,7 @@ function PlotModal({ plot, onClose, onUpdate, isAdmin }) {
           {isAdmin && (
             <div className="grid grid-cols-4 gap-2">
               {Object.entries(STATUS).map(([s, v]) => (
-                <button key={s} onClick={() => onUpdate(plot.id, { status: s })}
+                <button key={s} disabled={busy} onClick={() => onUpdate(plot.seqNo, s)}
                   className="text-[11px] py-1.5 rounded border"
                   style={plot.status === s ? { color: v.fill, borderColor: v.fill } : { borderColor: '#374151', color: '#6b7280' }}>
                   {v.label}
@@ -85,6 +85,7 @@ function PlotModal({ plot, onClose, onUpdate, isAdmin }) {
               ))}
             </div>
           )}
+          {isAdmin && error && <p role="alert" className="text-red-400 text-xs text-center">{error}</p>}
 
           {plot.status === 'sold' && <p className="text-gray-400 text-center">This plot has been sold.</p>}
 
@@ -129,16 +130,10 @@ function PlotModal({ plot, onClose, onUpdate, isAdmin }) {
 
 // ── Page ───────────────────────────────────────────────────────────────────
 export default function LayoutPlan() {
-  const { adminUser } = useAuth();
+  const { adminUser, adminToken } = useAuth();
   const { approvalDetails, rera } = propertyInfo;
-  const [plots, setPlots]           = useState(loadPlots);
+  const { plots, loaded, error, saving, setStatus } = usePlots(adminToken);
   const [selectedId, setSelectedId] = useState(null);
-
-  const updatePlot = (id, updates) => setPlots(prev => {
-    const next = prev.map(p => p.id === id ? { ...p, ...updates } : p);
-    savePlots(next);
-    return next;
-  });
 
   const openPlot = id => {
     playPop();
@@ -167,6 +162,14 @@ export default function LayoutPlan() {
           ))}
           <span className="text-gray-500 sm:ml-auto">Click a plot to check if it is available.</span>
         </div>
+
+        {!loaded && (
+          <p role="status" className="text-amber-400 text-sm mb-3">
+            {error
+              ? 'Live plot status could not be loaded. Please call us to confirm availability.'
+              : 'Checking the latest plot status…'}
+          </p>
+        )}
 
         {/* Clickable layout map */}
         <div className="rounded-lg overflow-x-auto bg-white">
@@ -235,7 +238,8 @@ export default function LayoutPlan() {
       </div>
 
       {selected && (
-        <PlotModal plot={selected} onClose={() => setSelectedId(null)} onUpdate={updatePlot} isAdmin={!!adminUser} />
+        <PlotModal plot={selected} onClose={() => setSelectedId(null)} onUpdate={setStatus}
+          isAdmin={!!adminUser} busy={!loaded || saving} error={error} />
       )}
     </div>
   );

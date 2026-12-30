@@ -10,6 +10,8 @@ import {
   ChevronRight, AlertCircle, ChevronDown,
 } from 'lucide-react';
 import AdminLayoutPlots from './AdminLayoutPlots';
+import { STATUS as PLOT_STATUS } from '../../data/layoutData';
+import { usePlots } from '../../data/plotStore';
 
 // ─── Brand icons (same as public Navbar) ──────────────────────────────────────
 
@@ -141,6 +143,7 @@ function StatsCard({ title, value, icon: Icon, accentLight, accentDark, sub, dar
 export default function AdminDashboard() {
   const { adminUser, adminToken, adminLogout } = useAuth();
   const navigate = useNavigate();
+  const plotStore = usePlots(adminToken);
 
   const [active,      setActive]      = useState('dashboard');
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -303,7 +306,7 @@ export default function AdminDashboard() {
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Refresh */}
             <button
-              onClick={fetchData}
+              onClick={() => { fetchData(); plotStore.refresh(); }}
               disabled={loading}
               className={`p-2 rounded-xl border transition-all ${t(dark,'border-white/8 text-slate-400 hover:text-white hover:bg-white/5','border-gray-200 text-gray-500 hover:text-gray-700 hover:bg-gray-50')} ${loading ? 'opacity-50' : ''}`}
               title="Refresh data"
@@ -385,6 +388,27 @@ export default function AdminDashboard() {
           {active === 'dashboard' && (
             <div className="space-y-6">
 
+              {/* Plot sales */}
+              {plotStore.error && (
+                <p role="alert" className="text-sm text-red-500">Plot statuses: {plotStore.error}</p>
+              )}
+              {plotStore.oldStatuses.length > 0 && (
+                <button onClick={() => setActive('layout')} className="text-sm font-semibold text-orange-500 hover:underline text-left">
+                  {plotStore.oldStatuses.length} plot statuses are saved only in this browser. Open Layout Plan to save them to the server.
+                </button>
+              )}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                {['sold', 'booked', 'available', 'mortgaged'].map(k => (
+                  <button key={k} onClick={() => setActive('layout')}
+                    className={`text-left rounded-2xl p-5 border ${t(dark,'bg-[#0d0d1a] border-white/8 hover:border-white/15','bg-white border-gray-100 shadow-sm hover:shadow-md')}`}>
+                    <p className={`text-xs font-bold tracking-wider uppercase mb-2 ${t(dark,'text-slate-500','text-gray-400')}`}>Plots {PLOT_STATUS[k].label}</p>
+                    <p className="text-4xl font-black" style={{ color: PLOT_STATUS[k].fill }}>
+                      {plotStore.loaded ? plotStore.plots.filter(p => p.status === k).length : '—'}
+                    </p>
+                  </button>
+                ))}
+              </div>
+
               {/* Stats grid */}
               <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <StatsCard dark={dark} title="Total Enquiries" value={stats.total}     icon={FileText}   sub="All time"        accentLight="bg-orange-100 text-orange-600"  accentDark="bg-orange-500/20 text-orange-400" />
@@ -415,7 +439,7 @@ export default function AdminDashboard() {
                     <p className={`text-xs mt-0.5 ${t(dark,'text-slate-500','text-gray-400')}`}>Latest 5 submissions</p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <button onClick={fetchData} className={`text-xs font-medium flex items-center gap-1 ${t(dark,'text-slate-400 hover:text-white','text-gray-500 hover:text-gray-700')}`}>
+                    <button onClick={() => { fetchData(); plotStore.refresh(); }} className={`text-xs font-medium flex items-center gap-1 ${t(dark,'text-slate-400 hover:text-white','text-gray-500 hover:text-gray-700')}`}>
                       <RefreshCw size={12} /> Refresh
                     </button>
                     <button onClick={() => setActive('leads')} className="text-xs font-bold text-orange-500 hover:text-orange-600 flex items-center gap-1">
@@ -442,7 +466,7 @@ export default function AdminDashboard() {
                         </tr>
                       </thead>
                       <tbody>
-                        {[...leads].reverse().slice(0, 5).map(lead => {
+                        {leads.slice(0, 5).map(lead => {
                           const s = STATUS[lead.status] || STATUS.new;
                           return (
                             <tr key={lead.id} className={`border-b last:border-0 transition-colors ${t(dark,'border-white/5 hover:bg-white/3','border-gray-50 hover:bg-gray-50')}`}>
@@ -498,7 +522,7 @@ export default function AdminDashboard() {
                   </div>
                 ) : (
                   <div className="divide-y divide-gray-100">
-                    {[...filteredLeads].reverse().map(lead => {
+                    {filteredLeads.map(lead => {
                       const s = STATUS[lead.status] || STATUS.new;
                       return (
                         <div key={lead.id} className={`p-5 sm:p-6 transition-colors ${t(dark,'divide-white/5 hover:bg-white/3','divide-gray-100 hover:bg-gray-50/80')}`}>
@@ -564,7 +588,7 @@ export default function AdminDashboard() {
           )}
 
           {/* ── LAYOUT ── */}
-          {active === 'layout' && <AdminLayoutPlots />}
+          {active === 'layout' && <AdminLayoutPlots store={plotStore} />}
 
           {/* ── CLIENTS ── */}
           {active === 'clients' && (
