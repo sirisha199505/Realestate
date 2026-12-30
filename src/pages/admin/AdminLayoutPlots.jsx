@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { STATUS } from '../../data/layoutData';
 
-// Admin: set each plot's status. Plot numbers and sizes come from the DTCP layout.
+// Admin: set each plot's status. Plot numbers and sizes come from the flyer layout.
 export default function AdminLayoutPlots({ store }) {
   const { plots, loaded, error, saving, refresh, setStatus, oldStatuses, uploadOldStatuses, dropOldStatuses } = store;
   const [search, setSearch] = useState('');
@@ -65,7 +65,8 @@ export default function AdminLayoutPlots({ store }) {
         {visible.map(plot => {
           const st = STATUS[plot.status];
           return (
-            <div key={plot.id} className="bg-[#0a0a14] border border-white/[0.06] rounded-xl flex items-center gap-3 px-4 py-3">
+            <div key={plot.id} className="bg-[#0a0a14] border border-white/[0.06] rounded-xl flex items-center gap-3 px-4 py-3"
+              style={plot.status === 'sold' ? { background: st.fill + '26', borderColor: st.fill } : undefined}>
               <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: st.fill }} />
               <div className="flex-1 min-w-0">
                 <p className="text-white font-bold text-sm">Plot {plot.seqNo}</p>

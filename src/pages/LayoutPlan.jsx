@@ -173,8 +173,8 @@ export default function LayoutPlan() {
 
         {/* Clickable layout map */}
         <div className="rounded-lg overflow-x-auto bg-white">
-          <div className="relative min-w-[820px]" style={{ aspectRatio: MAP_ASPECT }}>
-            <img src={MAP_IMAGE} alt="NIMZ City DTCP layout plan" draggable={false}
+          <div className="relative min-w-[1000px]" style={{ aspectRatio: MAP_ASPECT }}>
+            <img src={MAP_IMAGE} alt="NIMZ City layout plan" draggable={false}
               className="absolute inset-0 w-full h-full select-none" />
             {plots.map(p => {
               const st = STATUS[p.status];
@@ -186,12 +186,17 @@ export default function LayoutPlan() {
                   aria-label={`Plot ${p.seqNo}, ${st.label}`}
                   className={`absolute rounded-full -translate-x-1/2 -translate-y-1/2 transition-transform hover:scale-125 ${p.id === selectedId ? 'plot-pop' : ''}`}
                   style={{
-                    left: `${p.x}%`, top: `${p.y}%`, width: '2.4%', aspectRatio: '1',
-                    background: st.fill + '55',
+                    left: `${p.x}%`, top: `${p.y}%`, width: '2%', aspectRatio: '1',
+                    // Sold plots are solid red with the number in white; others stay see-through
+                    background: p.status === 'sold' ? st.fill : st.fill + '55',
                     border: `2px solid ${st.fill}`,
                     boxShadow: p.id === selectedId ? '0 0 0 3px #f97316' : 'none',
                   }}
-                />
+                >
+                  {p.status === 'sold' && (
+                    <span className="absolute inset-0 flex items-center justify-center text-white text-[10px] font-bold leading-none">{p.seqNo}</span>
+                  )}
+                </button>
               );
             })}
           </div>

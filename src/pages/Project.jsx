@@ -73,7 +73,7 @@ export default function Project() {
             {/* Key Stats */}
             <div className="grid grid-cols-2 gap-3">
               {[
-                { icon: <Home size={18} className="text-orange-400" />,      stat: '95',   label: 'Total Plots'        },
+                { icon: <Home size={18} className="text-orange-400" />,      stat: '96',   label: 'Total Plots'        },
                 { icon: <Layers size={18} className="text-orange-400" />,    stat: '5',    label: 'Plot Blocks'        },
                 { icon: <FileCheck size={18} className="text-orange-400" />, stat: 'DTCP', label: 'Approved Layout'    },
                 { icon: <Shield size={18} className="text-orange-400" />,    stat: 'RERA', label: 'Registered Project' },
